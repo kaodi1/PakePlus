@@ -59,12 +59,12 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
 .sbox{width:100%;padding:9px 12px;border:2px solid #ddd;border-radius:20px;font-family:inherit;font-size:14px;margin-bottom:10px;}
 .cnav-i{display:block;padding:7px 12px;cursor:pointer;font-size:14px;border-radius:5px;margin-bottom:2px;color:#333;background:#fff;border:1px solid #eee;}
 .cnav-i:hover,.cnav-i.on{background:#fef0f0;color:#8b1a1a;}
-.bigcat{font-size:17px;font-weight:bold;color:#8b1a1a;margin:14px 0 8px;padding-bottom:3px;border-bottom:1px solid #d4c5a9;}
+.bigcat{font-size:18px;font-weight:bold;color:#8b1a1a;margin:14px 0 8px;padding-bottom:3px;border-bottom:1px solid #d4c5a9;}
 .scblock{margin:8px 0 14px;padding:8px 12px;background:#fdfcf9;border-left:3px solid #c41e3a;border-radius:0 6px 6px 0;}
 .schdr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;cursor:pointer;}
-.bclbl{font-size:13px;color:#fff;background:#8b1a1a;padding:1px 6px;border-radius:3px;}
-.scttl{font-size:15px;font-weight:bold;color:#333;}
-.irow{margin:5px 0;padding:3px 8px;font-size:11px;line-height:1.55;position:relative;border-radius:3px;}
+.bclbl{font-size:14px;color:#fff;background:#8b1a1a;padding:1px 6px;border-radius:3px;}
+.scttl{font-size:16px;font-weight:bold;color:#333;}
+.irow{margin:5px 0;padding:3px 8px;font-size:13px;line-height:1.6;position:relative;border-radius:3px;}
 .irow:hover{background:#fdf5f5;}
 .irow .idx{font-weight:bold;color:#8b1a1a;}
 .irow .iacc{color:#333;white-space:pre-wrap;}
@@ -74,14 +74,14 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
 .hl{background:#fff176;padding:0 2px;border-radius:2px;}
 .empty{color:#666;text-align:center;padding:50px;font-size:14px;}
 .slwrap{display:flex;width:100%;height:84vh;margin-top:6px;}
-.slL{width:30%;background:#fafaf7;border-right:2px solid #d4c5a9;padding:12px;display:flex;flex-direction:column;overflow-y:auto;border-radius:8px 0 0 8px;}
-.slR{width:70%;padding:14px 18px;overflow-y:auto;background:#fff;border-radius:0 8px 8px 0;position:relative;}
+.slL{width:25%;background:#fafaf7;border-right:2px solid #d4c5a9;padding:12px;display:flex;flex-direction:column;overflow-y:auto;border-radius:8px 0 0 8px;}
+.slR{width:75%;padding:14px 18px;overflow-y:auto;background:#fff;border-radius:0 8px 8px 0;position:relative;}
 .slnav-i{display:block;padding:5px 10px;cursor:pointer;font-size:13px;border-radius:4px;margin-bottom:1px;color:#333;background:#fff;border:1px solid #eee;}
 .slnav-i:hover,.slnav-i.on{background:#fef0f0;color:#8b1a1a;}
 .mtbadge{background:#c41e3a;color:#fff;font-size:9px;padding:0 3px;border-radius:2px;margin-left:3px;}
 .qmod{border:2px solid #d4c5a9;border-radius:10px;padding:14px;margin:10px 0;background:#fdfcf9;}
 .qttl{font-size:10px;color:#222;margin-bottom:6px;line-height:1.5;white-space:pre-wrap;}
-.seclbl{font-size:13px;font-weight:bold;color:#8b1a1a;margin:10px 0 4px;}
+.seclbl{font-size:14px;font-weight:bold;color:#8b1a1a;margin:10px 0 4px;}
 .seccnt{font-size:12px;line-height:1.7;white-space:pre-wrap;color:#1a1a1a;}
 .grid-wrap{margin:6px 0;overflow-x:auto;}
 .agrid{display:grid;grid-template-columns:repeat(25,28px);border:2px solid #c41e3a;background:#fff;width:fit-content;}
@@ -90,7 +90,7 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
 .gcell.yel{background:#fff5b0;color:#8b6914;font-weight:bold;}
 .gcell.blu{background:#cce0ff;color:#2244aa;font-weight:bold;}
 .gcell.sel{background:#d4e0ff;outline:1px solid #6688cc;}
-.grid-textarea{width:100%;min-height:80px;padding:8px;border:1px solid #ccc;border-radius:5px;font-family:inherit;font-size:14px;line-height:1.8;resize:vertical;margin-top:4px;}
+.grid-textarea{width:100%;min-height:80px;padding:8px;border:1px solid #ccc;border-radius:5px;font-family:inherit;font-size:15px;line-height:1.8;resize:vertical;margin-top:4px;}
 .grid-textarea:focus{border-color:#8b1a1a;outline:none;}
 .mark-toolbar{display:flex;align-items:center;gap:4px;margin:4px 0;font-size:10px;}
 .mark-toolbar button{padding:2px 8px;border-radius:4px;cursor:pointer;border:1px solid #ccc;font-family:inherit;font-size:10px;}
@@ -156,8 +156,11 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
 <div style="text-align:center;padding-bottom:14px;">
   <button class="mbtn" onclick="setupAutoSave(true)" style="font-size:16px;padding:10px 30px;background:#c41e3a;">💾 设置自动备份（选桌面/原文件旁，之后全自动）</button>
   <button class="mbtn gray" onclick="oneClickBackup()" style="font-size:13px;padding:6px 16px;margin-left:6px;">手动下载</button>
+  <input type="file" id="importFile" accept=".txt,.json" onchange="importFromFile()" style="display:none;">
+  <button class="mbtn gray" onclick="document.getElementById('importFile').click()" style="font-size:13px;padding:6px 16px;margin-left:6px;">📤 导入文件</button>
   <div style="margin-top:6px;font-size:14px;color:#c41e3a;font-weight:bold;">首次点击设置 → 选保存位置 → 之后每次修改自动写入，不用再管。</div>
   <div style="margin-top:6px;font-size:13px;color:#555;" id="statsPanel"></div>
+  <div style="margin-top:8px;"><button class="mbtn gray" onclick="showApiPanel()" style="font-size:11px;padding:4px 12px;">⚙ AI批阅设置</button> <span id="apiStatus" style="font-size:11px;"></span></div>
 </div>
 
 <div class="modover" id="modOver"><div class="modbox" id="modBox"></div></div>
@@ -295,13 +298,25 @@ function renderSD(it){
   var R=document.getElementById('slR');if(!R)return;
   var h='<div class="qmod"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:12px;color:#555;">类型:'+esc(it.specificType||'无')+' '+(it.isMuti?'<span class="mtbadge">母</span>':'')+'</span><span style="font-size:10px;color:#666;">'+new Date(it.ts).toLocaleString('zh-CN')+'</span></div>';
   h+='<div class="qttl">'+esc(it.question)+'</div>';
-  h+='<div class="seclbl">本人作答 <span id="cntA" style="font-size:11px;color:#888;"></span></div>'+buildMT('A',it.id)+'<div class="grid-wrap"><div class="agrid" id="gridA"></div></div><textarea class="grid-textarea" id="gridTA_A" placeholder="在此正常输入作答，可选中多字、粘贴整段，上方格子自动同步" oninput="gridTAChange(\''+it.id+'\',\'A\')">'+esc(it.answer||'')+'</textarea>';
+  h+='<div class="seclbl">本人作答 <span id="cntA" style="font-size:11px;color:#888;"></span></div><div class="grid-wrap"><div class="agrid" id="gridA"></div></div>'+buildMT('A',it.id)+'<textarea class="grid-textarea" id="gridTA_A" placeholder="在此正常输入作答" oninput="gridTAChange(\''+it.id+'\',\'A\')">'+esc(it.answer||'')+'</textarea>';
+  h+='<div style="margin-top:4px;"><input type="file" id="imgInput_A" accept="image/*" onchange="insertImageSL(\'A\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_A\').click()" style="font-size:10px;padding:2px 8px;">🖼 插入图片</button></div>';
+  h+=buildImgList('A',it);
   h+='<div class="seclbl">精解</div><textarea class="grid-textarea" id="gridTA_J" placeholder="精解内容..." oninput="jjChange(\''+it.id+'\')">'+esc(it.jingjie||'')+'</textarea>';
   h+='<div class="seclbl">素材积累填充</div><input class="sbox" id="matSearch" placeholder="搜索词句积累插入到二稿..." oninput="searchMatForDraft()" style="margin-bottom:4px;"><div id="matResults" style="max-height:120px;overflow-y:auto;font-size:11px;border:1px solid #eee;border-radius:6px;padding:4px;margin-bottom:8px;background:#fafaf7;"></div>';
-  h+='<div class="seclbl">二稿 <span id="cntD" style="font-size:11px;color:#888;"></span></div>'+buildMT('D',it.id)+'<div class="grid-wrap"><div class="agrid" id="gridD"></div></div><textarea class="grid-textarea" id="gridTA_D" placeholder="在此正常输入二稿，可选中多字、粘贴整段，上方格子自动同步" oninput="gridTAChange(\''+it.id+'\',\'D\')">'+esc(it.secondDraft||'')+'</textarea>';
-  h+='<div style="text-align:center;margin-top:8px;"><button class="mbtn gray" style="font-size:12px;padding:5px 14px;" onclick="delSL(\''+it.id+'\')">删除此题</button> <button class="mbtn gray" style="font-size:12px;padding:5px 14px;background:#228B22;" onclick="printSL(\''+it.id+'\')">打印</button></div></div>';
+  h+='<div class="seclbl">二稿 <span id="cntD" style="font-size:11px;color:#888;"></span></div><div class="grid-wrap"><div class="agrid" id="gridD"></div></div>'+buildMT('D',it.id)+'<textarea class="grid-textarea" id="gridTA_D" placeholder="在此正常输入二稿" oninput="gridTAChange(\''+it.id+'\',\'D\')">'+esc(it.secondDraft||'')+'</textarea>';
+  h+='<div style="margin-top:4px;"><input type="file" id="imgInput_D" accept="image/*" onchange="insertImageSL(\'D\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_D\').click()" style="font-size:10px;padding:2px 8px;">🖼 插入图片</button></div>';
+  h+=buildImgList('D',it);
+  h+='<div style="text-align:center;margin-top:8px;"><button class="mbtn gray" style="font-size:12px;padding:5px 14px;" onclick="delSL(\''+it.id+'\')">删除</button> <button class="mbtn gray" style="font-size:12px;padding:5px 14px;background:#228B22;" onclick="printSL(\''+it.id+'\')">打印</button> <button class="mbtn" style="font-size:12px;padding:5px 14px;background:#6c3cb0;" onclick="aiReview(\''+it.id+'\')">AI批阅</button> <input type="file" id="aiRefFile_'+it.id+'" accept=".docx,.txt" onchange="aiReviewWithRef(\''+it.id+'\')" style="display:none;"><button class="mbtn" style="font-size:12px;padding:5px 14px;background:#6c3cb0;" onclick="document.getElementById(\'aiRefFile_'+it.id+'\').click()">上传样卷批阅</button></div>';
+  h+='<div id="aiResult" style="margin-top:10px;padding:10px;border:1px solid #6c3cb0;border-radius:8px;background:#faf8ff;display:none;font-size:13px;line-height:1.8;white-space:pre-wrap;"></div></div>';
   R.innerHTML=h;bG('gridA',it.answer||'',it,'A');bG('gridD',it.secondDraft||'',it,'D');
   updateWordCount('A',it.answer||'');updateWordCount('D',it.secondDraft||'');
+}
+function buildImgList(tag,it){
+  var h='<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;">';
+  if(it.images&&it.images[tag]){for(var i=0;i<it.images[tag].length;i++){var img=it.images[tag][i];var sz=(typeof img==='string')?100:(img.size||100);var src=(typeof img==='string')?img:img.src;
+    h+='<div class="img-box" id="imgBox_'+tag+'_'+i+'" style="position:relative;display:inline-block;border:1px solid #ccc;border-radius:4px;padding:2px;background:#fff;width:'+sz+'px;"><img src="'+src+'" style="width:100%;border-radius:3px;pointer-events:none;"><div style="position:absolute;top:0;right:0;display:flex;gap:1px;"><button onclick="removeImageSL(\''+tag+'\',\''+it.id+'\','+i+')" style="background:#c41e3a;color:#fff;border:none;font-size:9px;cursor:pointer;padding:0 4px;border-radius:0 4px 0 0;">x</button></div><div class="img-resize-handle" data-tag="'+tag+'" data-iid="'+it.id+'" data-idx="'+i+'" style="position:absolute;bottom:0;right:0;width:14px;height:14px;background:#228B22;cursor:nwse-resize;border-radius:0 0 4px 0;" title="拖拽调整大小"></div></div>';
+  }}
+  return h+'</div>';
 }
 function buildMT(tag,iid){var h='<div class="mark-toolbar">标记:';h+='<button class="red-mark'+(markColor==='red'?' on':'')+'" onclick="setMarkColor(\'red\',\''+tag+'\',\''+iid+'\')">红</button>';h+='<button class="yel-mark'+(markColor==='yel'?' on':'')+'" onclick="setMarkColor(\'yel\',\''+tag+'\',\''+iid+'\')">黄</button>';h+='<button class="blu-mark'+(markColor==='blu'?' on':'')+'" onclick="setMarkColor(\'blu\',\''+tag+'\',\''+iid+'\')">蓝</button>';h+='<button onclick="clearAllMarks(\''+tag+'\',\''+iid+'\')">清</button> | 对齐:';h+='<button onclick="alignText(\''+tag+'\',\''+iid+'\',\'left\')">L</button>';h+='<button onclick="alignText(\''+tag+'\',\''+iid+'\',\'center\')">C</button>';h+='<button onclick="alignText(\''+tag+'\',\''+iid+'\',\'right\')">R</button></div>';return h;}
 function bG(gid,txt,it,tag){
@@ -452,7 +467,30 @@ function alignText(tag,iid,align){var ta=document.getElementById('gridTA_'+tag);
 function cellRed3(el){var iid=el.dataset.iid,tag=el.dataset.tag;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations)it.annotations=[];var txtF=tag==='A'?'answer':'secondDraft',oi=JSON.parse(JSON.stringify(it));var startIdx,endIdx;if(selStart!==null&&selEnd!==null&&selGrid===el.dataset.gid){startIdx=gridIdxToTaPos(Math.min(selStart,selEnd),it[txtF]||'');endIdx=gridIdxToTaPos(Math.max(selStart,selEnd),it[txtF]||'');clearSelection();}else{var gidx=parseInt(el.dataset.idx);startIdx=gridIdxToTaPos(gidx,it[txtF]||'');endIdx=startIdx;}var hasMarked=false;for(var i=startIdx;i<=endIdx;i++){if(it.annotations.find(function(a){return i>=a.start&&i<=a.end;})){hasMarked=true;break;}}if(hasMarked){it.annotations=it.annotations.filter(function(a){return a.start<startIdx||a.start>endIdx;});}else{it.annotations.push({start:startIdx,end:endIdx,text:'',color:markColor});}sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);}
 function cellMouseDown(ev,el){if(ev.button!==0)return;isSelecting=true;selGrid=el.dataset.gid;selTag=el.dataset.tag;selStart=parseInt(el.dataset.idx);selEnd=selStart;clearSelection();el.classList.add('sel');ev.preventDefault();}
 function cellMouseEnter(ev,el){if(!isSelecting)return;if(el.dataset.gid!==selGrid)return;selEnd=parseInt(el.dataset.idx);updateSelection();}
-document.addEventListener('mouseup',function(){if(isSelecting){isSelecting=false;}});
+document.addEventListener('mouseup',function(){if(isSelecting){isSelecting=false;}if(imgResizing){imgResizing=null;}});
+// Image drag resize
+var imgResizing=null,imgResizeStart=0,imgResizeOrig=0;
+document.addEventListener('mousedown',function(e){
+  if(e.target.classList.contains('img-resize-handle')){
+    e.preventDefault();e.stopPropagation();
+    imgResizing={tag:e.target.dataset.tag,iid:e.target.dataset.iid,idx:parseInt(e.target.dataset.idx),el:e.target.parentElement};
+    imgResizeStart=e.clientX;imgResizeOrig=parseInt(imgResizing.el.style.width)||100;
+  }
+});
+document.addEventListener('mousemove',function(e){
+  if(!imgResizing)return;
+  var newW=Math.max(60,Math.min(900,imgResizeOrig+(e.clientX-imgResizeStart)));
+  imgResizing.el.style.width=newW+'px';
+});
+document.addEventListener('mouseup',function(){
+  if(imgResizing){
+    var tag=imgResizing.tag,iid=imgResizing.iid,idx=imgResizing.idx;
+    var newW=parseInt(imgResizing.el.style.width)||100;
+    var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});
+    if(it&&it.images&&it.images[tag]&&it.images[tag][idx]){it.images[tag][idx].size=newW;sv(D);}
+    imgResizing=null;
+  }
+});
 function updateSelection(){var g=document.getElementById(selGrid);if(!g)return;var cells=g.querySelectorAll('.gcell');var lo=Math.min(selStart,selEnd),hi=Math.max(selStart,selEnd);for(var i=0;i<cells.length;i++){var idx=parseInt(cells[i].dataset.idx);if(idx>=lo&&idx<=hi)cells[i].classList.add('sel');else cells[i].classList.remove('sel');}}
 function clearSelection(){selStart=null;selEnd=null;selGrid=null;selTag=null;var sels=document.querySelectorAll('.gcell.sel');for(var i=0;i<sels.length;i++)sels[i].classList.remove('sel');}
 function searchMatForDraft(){var q=(document.getElementById('matSearch')?document.getElementById('matSearch').value:'').toLowerCase();var mr=document.getElementById('matResults');if(!mr)return;if(!q){mr.innerHTML='<div style="color:#999;padding:8px;text-align:center;">输入关键词搜索词句积累</div>';return;}var results=D.ciju.filter(function(i){return i.accumulation.toLowerCase().indexOf(q)!==-1||i.scene.toLowerCase().indexOf(q)!==-1||i.experience.toLowerCase().indexOf(q)!==-1||i.topics.some(function(t){return t.toLowerCase().indexOf(q)!==-1;});}).slice(0,15);if(!results.length){mr.innerHTML='<div style="color:#999;padding:8px;text-align:center;">无匹配</div>';return;}var h='';for(var i=0;i<results.length;i++){var r=results[i];h+='<div style="padding:4px 8px;border-bottom:1px dotted #eee;cursor:pointer;display:flex;justify-content:space-between;" onclick="insertMatToDraft(\''+r.id+'\')"><span><span style="background:#f0d5d5;color:#8b1a1a;font-size:9px;padding:0 4px;border-radius:3px;margin-right:4px;">'+(r.scene||r.topics[0]||'无')+'</span>'+esc(r.accumulation.substring(0,45))+'</span><span style="color:#228B22;font-size:10px;">+插入</span></div>';}mr.innerHTML=h;}
@@ -492,32 +530,260 @@ function setupAutoSave(manual){
   try{window.showSaveFilePicker(opts).then(function(fh){fileHandle=fh;saveFH(fh);autoSaveToFile();toast('✅ 自动备份已开启！每次修改自动保存');}).catch(function(e){if(e.name!=='AbortError'&&manual)oneClickBackup();});}catch(e){if(manual)oneClickBackup();}
 }
 function autoSaveToFile(){if(!fileHandle)return;try{var data={ciju:D.ciju,dashenlun:D.dashenlun,xiaoshenlun:D.xiaoshenlun,time:new Date().toISOString(),v:'v1'};fileHandle.createWritable().then(function(w){w.write(JSON.stringify(data,null,2)).then(function(){w.close();});}).catch(function(e){fileHandle=null;});}catch(e){}}
-function restoreFH(){loadFH(function(fh){if(fh){fileHandle=fh;autoSaveToFile();}});}
+function restoreFH(){loadFH(function(fh){if(fh){fileHandle=fh;}});}
+// === FILE IMPORT ===
+var importTarget='ciju';
+function importFromFile(){
+  var f=document.getElementById('importFile').files[0];if(!f)return;
+  // Show destination chooser then import
+  var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="color:#8b1a1a;">📤 导入文件</h3>';
+  h+='<p style="margin:8px 0;">文件: <b>'+f.name+'</b> ('+(f.size/1024).toFixed(1)+'KB)</p>';
+  h+='<p style="margin:8px 0;">选择导入目标：</p>';
+  h+='<div style="display:flex;gap:10px;margin:10px 0;">';
+  h+='<button class="mbtn" onclick="importTarget=\'ciju\';doImportFile()" style="font-size:14px;">📝 词句积累</button>';
+  h+='<button class="mbtn" onclick="importTarget=\'dashenlun\';doImportFile()" style="font-size:14px;">📄 大申论</button>';
+  h+='<button class="mbtn" onclick="importTarget=\'xiaoshenlun\';doImportFile()" style="font-size:14px;">📄 小申论</button></div>';
+  h+='<p style="font-size:11px;color:#888;">支持 .txt .json .docx，自动识别内容结构填充</p>';
+  window._importFile=f;
+  openMod(h);
+}
+function doImportFile(){
+  closeMod();
+  var f=window._importFile;if(!f)return;
+  var ext=f.name.split('.').pop().toLowerCase();
+  if(ext==='docx'){
+    if(!window.JSZip){toast('正在加载解析库，请稍后再试');loadJSZipAndRetry(f);return;}
+    var reader=new FileReader();
+    reader.onload=function(e){
+      window.JSZip.loadAsync(e.target.result).then(function(zip){
+        var doc=zip.file('word/document.xml');
+        if(!doc){toast('无法读取docx内容');return;}
+        return doc.async('string');
+      }).then(function(xml){
+        if(!xml)return;
+        var txt=xml.replace(/<[^>]+>/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+        processImportText(txt);
+      }).catch(function(e){toast('解析失败: '+e.message);});
+    };
+    reader.readAsArrayBuffer(f);
+    return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(e){processImportText(e.target.result);};
+  reader.readAsText(f);
+}
+function processImportText(txt){
+  // Try JSON first
+  try{var data=JSON.parse(txt);if(data.ciju||data.dashenlun||data.xiaoshenlun){importDataFromObj(data);return;}}catch(e){}
+  var lines=txt.split(/\r?\n/).filter(function(l){return l.trim();});
+  if(!lines.length){toast('文件为空');return;}
+  var targetName=importTarget==='ciju'?'词句积累':(importTarget==='dashenlun'?'大申论':'小申论');
+  if(importTarget==='ciju'){
+    if(!confirm('检测到'+lines.length+'行文本，导入到【'+targetName+'】？\n每行一条词句积累'))return;
+    var added=0;
+    for(var i=0;i<lines.length;i++){
+      var line=lines[i].trim();if(!line)continue;
+      D.ciju.push({id:gid(),scene:'',accumulation:line.substring(0,200),experience:'',topics:['政治类'],types:[],ts:Date.now()});added++;
+    }
+    sv(D);toast('已导入'+added+'条到词句积累');
+  }else{
+    // Import as 申论 question
+    // Auto-detect: if has clear title/content split, use that; otherwise whole text as one question
+    var title=lines[0].substring(0,100);
+    var body=lines.join('\n');
+    if(lines.length>1&&lines[0].length<100){title=lines[0];body=lines.slice(1).join('\n');}
+    if(!confirm('将导入为一条【'+targetName+'】题目\n题目: '+title.substring(0,50)+'...\n内容: '+body.length+'字'))return;
+    var it={id:gid(),specificType:'导入',isMuti:false,question:title,jingjie:'',answer:body,secondDraft:'',annotations:[],tips:[],images:{},ts:Date.now()};
+    if(importTarget==='dashenlun')D.dashenlun.push(it);else D.xiaoshenlun.push(it);
+    sv(D);toast('已导入到'+targetName);
+  }
+}
+function importDataFromObj(data){
+  if(!confirm('检测到备份文件（词句'+(data.ciju||[]).length+'条，大申论'+(data.dashenlun||[]).length+'题，小申论'+(data.xiaoshenlun||[]).length+'题），将合并到现有数据。'))return;
+  if(data.ciju)for(var i=0;i<data.ciju.length;i++){if(!data.ciju[i].id)data.ciju[i].id=gid();D.ciju.push(data.ciju[i]);}
+  if(data.dashenlun)for(var i=0;i<data.dashenlun.length;i++){if(!data.dashenlun[i].id)data.dashenlun[i].id=gid();D.dashenlun.push(data.dashenlun[i]);}
+  if(data.xiaoshenlun)for(var i=0;i<data.xiaoshenlun.length;i++){if(!data.xiaoshenlun[i].id)data.xiaoshenlun[i].id=gid();D.xiaoshenlun.push(data.xiaoshenlun[i]);}
+  sv(D);toast('导入完成');
+}
+// === IMAGE IN SL ===
+function insertImageSL(tag,iid){
+  var inp=document.getElementById('imgInput_'+tag);if(!inp)return;
+  var f=inp.files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;
+    if(!it.images)it.images={};
+    if(!it.images[tag])it.images[tag]=[];
+    it.images[tag].push({src:e.target.result,size:100});
+    sv(D);renderSD(it);toast('图片已插入');
+  };
+  reader.readAsDataURL(f);
+}
+function removeImageSL(tag,iid,idx){
+  var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;
+  if(!it.images||!it.images[tag])return;
+  it.images[tag].splice(idx,1);sv(D);renderSD(it);
+}
+function resizeImageSL(tag,iid,idx,delta){
+  var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;
+  if(!it.images||!it.images[tag]||!it.images[tag][idx])return;
+  var img=it.images[tag][idx];
+  var sizes=[80,150,250,380,550,750];
+  var cur=img.size||100;
+  for(var i=0;i<sizes.length;i++){if(sizes[i]>cur){img.size=delta>0?sizes[i]:sizes[Math.max(0,i-1)];break;}}
+  if(img.size===cur){img.size=delta>0?380:50;}
+  sv(D);renderSD(it);
+}
+function autoReadFromFile(){
+  if(!fileHandle)return;
+  fileHandle.getFile().then(function(f){
+    var r=new FileReader();r.onload=function(e){
+      try{var data=JSON.parse(e.target.result);if(data.ciju&&(data.ciju.length||data.dashenlun.length||data.xiaoshenlun.length)){D.ciju=data.ciju||[];D.dashenlun=data.dashenlun||[];D.xiaoshenlun=data.xiaoshenlun||[];sv(D);ra();updateStats();toast('从备份文件自动加载数据');}}catch(err){}
+    };r.readAsText(f);
+  }).catch(function(){});
+}
 
 // === MANUAL ===
 function showManual(){
   var h='<button class="modcls" onclick="closeMod()">x</button><h2 style="text-align:center;color:#8b1a1a;margin-bottom:14px;">使用说明书</h2>';
   h+='<div style="font-size:15px;line-height:2;max-width:650px;margin:0 auto;">';
-  h+='<p><b>一、三大模块</b>：词句积累、大申论、小申论，每个有补充和查阅复盘按钮。</p>';
-  h+='<p><b>二、词句积累</b>：补充可填写话题、词句、心得，选择主题和类型。查阅复盘按大类浏览，小类点击展开，支持搜索高亮、编辑、删除。</p>';
-  h+='<p><b>三、大/小申论</b>：补充填写题目、精解、作答。复盘时文本框输入，选中文字后点红/黄/蓝直接标色；右键格子批量标色；对齐按钮调节排版；素材搜索框可检索词句积累插入二稿。点击🖨打印按钮可导出PDF。</p>';
-  h+='<p><b>四、素材积累</b>：每日自动更新，无限刷新。习近平语录、人民日报/求是金句、浙江省政府工作报告各75条。</p>';
-  h+='<p><b>五、自动备份（重要）</b>：首次点击"设置自动备份"，选择保存位置（建议桌面上和原文件放一起）。之后每次修改自动写入该文件，不用再管。换了电脑/手机，把这个备份文件和HTML文件一起拷走，用📥恢复按钮导入即可。</p>';
-  h+='<p><b>六、平板使用</b>：传文件到平板，浏览器打开后选添加到主屏幕即可像App使用。</p>';
-  h+='<p><b>七、快捷</b>：页面箭头返回/前进 | 操作箭头撤销/恢复 | ESC关闭弹窗 | 选中文字后点颜色直接标记</p></div>';
+  h+='<p><b>一、三大模块</b><br>词句积累、大申论、小申论，每个模块有补充和查阅复盘按钮。</p>';
+  h+='<p><b>二、词句积累</b><br>补充：填写话题场景(30字)、词句内容(200字)、心得体会(100字)，选择主题大类(七个)和类型分类(十种)。<br>查阅复盘：左侧搜索+目录，右侧按大类→小类展示。小类点击展开，①②③编号，心得红色显示。支持搜索高亮、编辑、删除。</p>';
+  h+='<p><b>三、大/小申论</b><br>补充：填写类型、母题、题目、精解、作答。<br>复盘：25格标准答题纸，下方文本框输入，格子自动同步。选中文字点颜色直接标色，右键格子批量标色。对齐按钮调节排版。素材搜索框可检索词句积累插入二稿。🖼插入图片，绿色手柄拖拽缩放。🖨打印按钮导出PDF。字数实时显示(行数×25减末尾空格)。</p>';
+  h+='<p><b>四、素材积累</b><br>三个卡片各100+条，每日自动更新，无限刷新。涵盖新质生产力、数字经济、碳中和等热点。</p>';
+  h+='<p><b>五、导入文件</b><br>📤导入文件按钮，支持.txt/.json/.docx。选择目标模块后自动识别填充。</p>';
+  h+='<p><b>六、自动备份</b><br>首次设置后每次修改自动写入文件，打开自动加载。换设备拷走备份文件用📥恢复。</p>';
+  h+='<p><b>七、快捷</b><br>页面←→：返回/前进 | 操作←→：撤销/恢复 | ESC：关闭 | 🖼背景：自定义背景图</p>';
+  h+='<p style="text-align:center;color:#c41e3a;font-weight:bold;">⚠ 数据存浏览器缓存，请务必设置自动备份！</p></div>';
   openMod(h);
 }
 
 // === INIT ===
 document.addEventListener('DOMContentLoaded',function(){
-  D=ld();abg();ra();updateStats();
-  // Auto-restore file handle from IndexedDB
+  D=ld();abg();ra();updateStats();updateApiDot();
+  // Auto-restore file handle from IndexedDB and try to read backup
   restoreFH();
   var isEmpty=!D.ciju.length&&!D.dashenlun.length&&!D.xiaoshenlun.length;
-  if(isEmpty){var ab=localStorage.getItem('sl_auto_backup');if(ab){try{var abd=JSON.parse(ab);if(abd.ciju&&(abd.ciju.length||abd.dashenlun.length||abd.xiaoshenlun.length)){if(confirm('检测到上次备份，是否恢复？')){D.ciju=abd.ciju||[];D.dashenlun=abd.dashenlun||[];D.xiaoshenlun=abd.xiaoshenlun||[];sv(D);ra();updateStats();}}}catch(e){}}}
-  if(!D.ciju.length&&!D.dashenlun.length&&!D.xiaoshenlun.length&&window.showSaveFilePicker){setTimeout(function(){if(confirm('首次使用，是否设置自动备份？（之后每次修改自动保存，无需再操作）'))setupAutoSave(true);},2000);}
+  if(isEmpty){
+    // Auto-restore from localStorage backup without asking
+    var ab=localStorage.getItem('sl_auto_backup');
+    if(ab){try{var abd=JSON.parse(ab);if(abd.ciju&&(abd.ciju.length||abd.dashenlun.length||abd.xiaoshenlun.length)){D.ciju=abd.ciju||[];D.dashenlun=abd.dashenlun||[];D.xiaoshenlun=abd.xiaoshenlun||[];sv(D);ra();updateStats();toast('数据已自动恢复');isEmpty=false;}}catch(e){}}
+  }
+  // Try to read from auto-backup file via saved file handle
+  if(isEmpty&&fileHandle){autoReadFromFile();}
+  if(isEmpty&&window.showSaveFilePicker){setTimeout(function(){if(confirm('首次使用，是否设置自动备份？设置后每次修改自动保存到文件，下次打开自动加载。'))setupAutoSave(true);},2000);}
   window.addEventListener('beforeunload',function(){autoBackup();try{if(fileHandle)autoSaveToFile();}catch(e){}});
 });
+// === API SETTINGS ===
+var APIK='sl_api_v1';
+function loadApiCfg(){try{return JSON.parse(localStorage.getItem(APIK))||{url:'',key:'',model:''};}catch(e){return{url:'',key:'',model:''};}}
+function showApiPanel(){
+  var s=loadApiCfg();
+  var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="color:#8b1a1a;">⚙ AI批阅设置</h3>';
+  h+='<p style="font-size:12px;margin:4px 0;">🆓 免费网页版（一键打开，手动复制使用）：</p>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">';
+  h+='<button class="mbtn gray" onclick="window.open(\'https://chat.deepseek.com\')" style="font-size:10px;padding:3px 8px;">DeepSeek网页版</button>';
+  h+='<button class="mbtn gray" onclick="window.open(\'https://www.doubao.com/chat/\')" style="font-size:10px;padding:3px 8px;">豆包网页版</button>';
+  h+='<button class="mbtn gray" onclick="window.open(\'https://tongyi.aliyun.com/qianwen/\')" style="font-size:10px;padding:3px 8px;">通义千问网页版</button>';
+  h+='<button class="mbtn gray" onclick="window.open(\'https://kimi.moonshot.cn/\')" style="font-size:10px;padding:3px 8px;">Kimi网页版</button></div>';
+  h+='<p style="font-size:12px;margin:4px 0;">🚀 浏览器内置AI（无需Key，本地运行）：</p>';
+  h+='<button class="mbtn" onclick="apiPreset(\'chromeai\')" style="font-size:10px;padding:3px 8px;background:#0a0;">🆓 Chrome内置AI</button>';
+  h+='<p style="font-size:10px;color:#888;">Chrome 131+，chrome://flags 开启 Prompt API</p>';
+  h+='<p style="font-size:12px;margin:8px 0 4px;">📡 或 API 模式（注册即送免费额度）：</p>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">';
+  h+='<button class="mbtn gray" onclick="apiPreset(\'ds\')" style="font-size:10px;padding:3px 8px;">DeepSeek(送500万)</button>';
+  h+='<button class="mbtn gray" onclick="apiPreset(\'qwen\')" style="font-size:10px;padding:3px 8px;">通义千问(送7000万)</button>';
+  h+='<button class="mbtn gray" onclick="apiPreset(\'glm\')" style="font-size:10px;padding:3px 8px;">智谱GLM(免费)</button>';
+  h+='<button class="mbtn gray" onclick="apiPreset(\'doubao\')" style="font-size:10px;padding:3px 8px;">豆包(200万/天)</button>';
+  h+='<button class="mbtn gray" onclick="apiPreset(\'kimi\')" style="font-size:10px;padding:3px 8px;">Kimi</button></div>';
+  h+='<div class="fg"><div class="flbl">API地址</div><input class="finp" id="apiUrl" value="'+esc(s.url)+'"></div>';
+  h+='<div class="fg"><div class="flbl">API Key</div><input class="finp" id="apiKey" type="password" value="'+esc(s.key)+'"></div>';
+  h+='<div class="fg"><div class="flbl">模型名称</div><input class="finp" id="apiModel" value="'+esc(s.model)+'"></div>';
+  h+='<button class="mbtn" onclick="saveApiSet()">保存</button>';
+  openMod(h);
+}
+function saveApiSet(){var s={url:document.getElementById('apiUrl').value.trim(),key:document.getElementById('apiKey').value.trim(),model:document.getElementById('apiModel').value.trim()};localStorage.setItem(APIK,JSON.stringify(s));closeMod();toast('API已保存');updateApiDot();}
+function apiPreset(type){
+  if(type==='chromeai'){
+    document.getElementById('apiUrl').value='chrome://built-in-ai';
+    document.getElementById('apiModel').value='gemini-nano';
+    document.getElementById('apiKey').value='no-key-needed';
+    toast('已选浏览器内置AI，无需填Key，直接保存即可');
+    return;
+  }
+  var p={ds:{url:'https://api.deepseek.com/v1/chat/completions',model:'deepseek-v4-flash',name:'DeepSeek(送500万tokens)'},qwen:{url:'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',model:'qwen3.6-plus',name:'通义千问(送7000万tokens)'},glm:{url:'https://open.bigmodel.cn/api/paas/v4/chat/completions',model:'glm-4-flash',name:'智谱GLM(免费)'},doubao:{url:'https://ark.cn-beijing.volces.com/api/v3/chat/completions',model:'doubao-pro-32k',name:'豆包(200万tokens/天)'},kimi:{url:'https://api.moonshot.cn/v1/chat/completions',model:'moonshot-v1-auto',name:'Kimi'}};
+  var pr=p[type];if(!pr)return;document.getElementById('apiUrl').value=pr.url;document.getElementById('apiModel').value=pr.model;toast('已选'+pr.name+'，填Key后保存');
+}
+function copyAndOpenFreeAI(prompt){
+  // Copy prompt to clipboard
+  try{navigator.clipboard.writeText(prompt);}catch(e){}
+  // Show free options
+  var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="color:#8b1a1a;">选择免费AI批阅</h3>';
+  h+='<p style="font-size:12px;margin:4px 0;color:#0a0;">✅ 批阅提示词已复制到剪贴板！</p>';
+  h+='<p style="font-size:12px;margin:4px 0;">选择平台 → 打开后 Ctrl+V 粘贴即可批阅：</p>';
+  h+='<button class="mbtn" onclick="window.open(\'https://chat.deepseek.com\');closeMod();" style="font-size:13px;margin:4px;">DeepSeek</button>';
+  h+='<button class="mbtn" onclick="window.open(\'https://www.doubao.com/chat/\');closeMod();" style="font-size:13px;margin:4px;">豆包</button>';
+  h+='<button class="mbtn" onclick="window.open(\'https://tongyi.aliyun.com/qianwen/\');closeMod();" style="font-size:13px;margin:4px;">通义千问</button>';
+  h+='<button class="mbtn" onclick="window.open(\'https://kimi.moonshot.cn/\');closeMod();" style="font-size:13px;margin:4px;">Kimi</button>';
+  h+='<p style="font-size:10px;color:#888;margin-top:8px;">💡 也可在主页底部配置API实现全自动批阅</p>';
+  openMod(h);
+}
+function updateApiDot(){var s=loadApiCfg();if(s.url==='chrome://built-in-ai'){document.getElementById('apiStatus').textContent='🟢 浏览器AI';return;}document.getElementById('apiStatus').textContent=s.key?'🟢 API已配':'⚪ 未配置';}
+// === AI REVIEW ===
+function aiReview(iid,refTxt,refName){
+  var s=loadApiCfg();
+  var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;
+  var type=curSL==='dashenlun'?'大申论':'小申论';
+  var answer=it.answer||'(未作答)';
+  var ref='';
+  if(refTxt){ref='\n\n【参考样卷（来自: '+refName+'）】\n'+refTxt;}
+  ref+='\n\n【系统精解】\n'+(it.jingjie||'(无)');
+  var prompt='你是申论阅卷专家。请批阅以下'+type+'作答，从要点完整性(25分)、逻辑结构(25分)、语言表达(25分)、政策高度(25分)评分，总分100，并给出改进建议。\n\n【题目】\n'+it.question+'\n\n【考生作答】\n'+answer+ref+'\n\n请输出：总分/100，各维度得分，优点，不足，改进建议。';
+  var resEl=document.getElementById('aiResult');if(resEl){resEl.style.display='block';resEl.textContent='AI批阅中...';}
+  // Chrome built-in AI
+  if(s.url==='chrome://built-in-ai'){
+    if(!window.ai||!window.ai.languageModel){if(resEl)resEl.textContent='浏览器不支持内置AI。请用Chrome 131+，在 chrome://flags 中开启 Prompt API for Gemini Nano';return;}
+    window.ai.languageModel.create({temperature:0.3,topK:1}).then(function(session){
+      return session.prompt(prompt);
+    }).then(function(reply){
+      if(resEl)resEl.textContent='AI批阅结果：\n\n'+reply;
+    }).catch(function(e){if(resEl)resEl.textContent='内置AI失败：'+e.message+'\n请确认已开启 chrome://flags/#prompt-api-for-gemini-nano';});
+    return;
+  }
+  // No API configured - offer free web versions
+  if(!s.key||!s.url){
+    copyAndOpenFreeAI(prompt);
+    return;
+  }
+  fetch(s.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.key},body:JSON.stringify({model:s.model,messages:[{role:'user',content:prompt}],temperature:0.3,max_tokens:2000})}).then(function(r){return r.json();}).then(function(d){
+    if(resEl)resEl.textContent='AI批阅结果：\n\n'+d.choices[0].message.content;
+  }).catch(function(e){if(resEl)resEl.textContent='请求失败：'+e.message;});
+}
+function aiReviewWithRef(iid){
+  var f=document.getElementById('aiRefFile_'+iid).files[0];if(!f)return;
+  var resEl=document.getElementById('aiResult');if(resEl){resEl.style.display='block';resEl.textContent='解析文档中...';}
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var txt=e.target.result;
+    // Try docx
+    if(f.name.toLowerCase().endsWith('.docx')){
+      if(!window.JSZip){loadJSZipAndRetryForAI(f,iid);return;}
+      window.JSZip.loadAsync(e.target.result).then(function(zip){return zip.file('word/document.xml').async('string');}).then(function(xml){aiReview(iid,xml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),f.name);}).catch(function(e){if(resEl)resEl.textContent='解析失败: '+e;});
+    }else{
+      aiReview(iid,txt,f.name);
+    }
+  };
+  if(f.name.toLowerCase().endsWith('.docx')){reader.readAsArrayBuffer(f);}else{reader.readAsText(f);}
+}
+function loadJSZipAndRetryForAI(f,iid){
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  s.onload=function(){aiReviewWithRef(iid);};document.head.appendChild(s);
+}
+function loadJSZipAndRetry(f){
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  s.onload=function(){window._importFile=f;doImportFile();};
+  document.head.appendChild(s);
+}
 </script>
 </body>
 </html>
