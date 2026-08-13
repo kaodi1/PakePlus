@@ -2,7 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="申论学习">
+<link rel="manifest" href="data:application/manifest+json,{'name':'申论学习','short_name':'申论','start_url':'.','display':'standalone','background_color':'%23f5f0e8','theme_color':'%238b1a1a'}">
 <title>申论学习</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -107,7 +112,35 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
 .bg-popup.on{display:block;}
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:9px 22px;border-radius:20px;font-size:13px;z-index:999;opacity:0;pointer-events:none;transition:opacity .3s;}
 .toast.on{opacity:1;}
-@media(max-width:900px){.main-wrap,.mat-wrap{flex-direction:column;align-items:center;}.mcard,.matcard{width:94%;}.rvwrap,.slwrap{flex-direction:column;height:auto;}.rvL,.rvR,.slL,.slR{width:100%;}.agrid{min-width:520px;}}
+@media(max-width:900px){
+.main-wrap,.mat-wrap{flex-direction:column;align-items:center;}
+.mcard,.matcard{width:94%;}
+.rvwrap,.slwrap{flex-direction:column;height:auto;}
+.rvL,.rvR,.slL,.slR{width:100%;border-radius:8px;}
+.rvL,.slL{max-height:40vh;border-right:none;border-bottom:2px solid #d4c5a9;}
+.agrid{min-width:700px;}
+}
+/* 手机端优化 */
+@media(max-width:600px){
+body{font-size:14px;}
+.topbar{height:44px;padding:4px 8px;gap:4px;flex-wrap:nowrap;overflow-x:auto;}
+.nbtn{width:34px;height:30px;font-size:15px;}
+.ws-btn{font-size:11px;padding:4px 8px;white-space:nowrap;}
+.mcard{width:96%;padding:14px;min-height:200px;}
+.mtitle{font-size:19px;}
+.mbtn{font-size:15px;padding:12px 20px;margin:3px;}
+.matcard{width:96%;}
+.modbox{width:98%;padding:14px;max-height:90vh;}
+.modcls{width:34px;height:34px;font-size:20px;line-height:32px;}
+.finp,.fta,.sbox,.grid-textarea{font-size:16px;padding:10px;}
+.grid-textarea{min-height:100px;}
+.gcell{width:28px;height:30px;font-size:13px;}
+.mark-toolbar button{font-size:11px;padding:4px 10px;}
+.tipsp{width:120px;right:4px;}
+.qttl{font-size:14px;line-height:1.6;}
+.slnav-i{font-size:14px;padding:8px 10px;}
+.cnav-i{font-size:14px;padding:9px 12px;}
+}
 </style>
 </head>
 <body>
@@ -160,7 +193,7 @@ body{font-family:'仿宋','FangSong','仿宋_GB2312','FangSong_GB2312',serif;bac
   <button class="mbtn gray" onclick="document.getElementById('importFile').click()" style="font-size:13px;padding:6px 16px;margin-left:6px;">📤 导入文件</button>
   <div style="margin-top:6px;font-size:14px;color:#c41e3a;font-weight:bold;">首次点击设置 → 选保存位置 → 之后每次修改自动写入，不用再管。</div>
   <div style="margin-top:6px;font-size:13px;color:#555;" id="statsPanel"></div>
-  <div style="margin-top:8px;"><button class="mbtn gray" onclick="showApiPanel()" style="font-size:11px;padding:4px 12px;">⚙ AI批阅设置</button> <span id="apiStatus" style="font-size:11px;"></span></div>
+  <div style="margin-top:8px;"><button class="mbtn gray" onclick="showApiPanel()" style="font-size:11px;padding:4px 12px;">⚙ AI批阅设置</button> <span id="apiStatus" style="font-size:11px;"></span> <button class="mbtn" onclick="showCloudPanel()" style="font-size:11px;padding:4px 12px;background:#1a5c9e;">☁️ 云同步</button> <span id="cloudStatus" style="font-size:11px;"></span></div>
 </div>
 
 <div class="modover" id="modOver"><div class="modbox" id="modBox"></div></div>
@@ -247,11 +280,21 @@ function rmTag(cid,hid,v){var c=document.getElementById(cid),cb=c.querySelector(
 // === ADD ===
 function openAdd(type){
   if(type==='ciju'){pushV('ciju_add');var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="margin-bottom:14px;color:#8b1a1a;">词句积累 - 补充</h3>';h+='<div class="fg"><div class="flbl">话题场景 <span style="color:#666;">(最多30字)</span></div><input class="finp" id="aScene" maxlength="30" oninput="cc(\'aScene\',\'sc\',30)"><div class="fcc" id="sc">0/30</div></div>';h+='<div class="fg"><div class="flbl">词句积累 <span style="color:#666;">(最多200字)</span></div><textarea class="fta" id="aAcc" maxlength="200" rows="3" oninput="cc(\'aAcc\',\'ac\',200)"></textarea><div class="fcc" id="ac">0/200</div></div>';h+='<div class="fg"><div class="flbl">心得体会 <span style="color:#666;">(最多100字)</span></div><textarea class="fta" id="aExp" maxlength="100" rows="3" oninput="cc(\'aExp\',\'ec\',100)"></textarea><div class="fcc" id="ec">0/100</div></div>';h+='<div class="fg" style="display:flex;gap:16px;"><div><div class="flbl">选择主题</div><div class="msel"><button class="msel-tog" onclick="togMS(\'tpDD\')">展开 v</button><div class="msel-dd" id="tpDD">';for(var i=0;i<TOPICS.length;i++)h+='<label><input type="checkbox" value="'+TOPICS[i]+'" onchange="updMS(\'tpDD\',\'aTps\')">'+TOPICS[i]+'</label>';h+='</div><input type="hidden" id="aTps"><div class="stags"></div></div></div><div><div class="flbl">类型分类</div><div class="msel"><button class="msel-tog" onclick="togMS(\'tyDD\')">展开 v</button><div class="msel-dd" id="tyDD">';for(var i=0;i<TYPES.length;i++)h+='<label><input type="checkbox" value="'+TYPES[i]+'" onchange="updMS(\'tyDD\',\'aTys\')">'+TYPES[i]+'</label>';h+='</div><input type="hidden" id="aTys"><div class="stags"></div></div></div></div>';h+='<div style="text-align:center;margin-top:14px;"><button class="mbtn" onclick="saveCiju()">保存</button><button class="mbtn gray" style="margin-left:8px;" onclick="closeMod()">取消</button></div>';openMod(h);}
-  else{var lb=type==='dashenlun'?'大申论':'小申论';pushV(type+'_add');var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="margin-bottom:14px;color:#8b1a1a;">'+lb+' - 题目补充</h3>';h+='<div class="fg" style="display:flex;gap:14px;"><div style="flex:1;"><div class="flbl">具体类型 <span style="color:#666;">(限50字)</span></div><input class="finp" id="aST" maxlength="50"></div><div style="display:flex;align-items:center;margin-top:14px;"><label style="cursor:pointer;font-size:14px;"><input type="checkbox" id="aMT">设为母题</label></div></div>';h+='<div class="fg"><div class="flbl">题目 <span style="color:#666;">(无字数限制)</span></div><textarea class="fta" id="aQ" rows="4"></textarea></div>';h+='<div class="fg"><div class="flbl">精解 <span style="color:#666;">(无字数限制)</span></div><textarea class="fta" id="aJ" rows="5"></textarea></div>';h+='<div class="fg"><div class="flbl">本人作答 <span style="color:#666;">(无字数限制)</span></div><textarea class="fta" id="aA" rows="6"></textarea></div>';h+='<div style="text-align:center;margin-top:14px;"><button class="mbtn" onclick="saveSL(\''+type+'\')">保存</button><button class="mbtn gray" style="margin-left:8px;" onclick="closeMod()">取消</button></div>';openMod(h);}
+  else{var lb=type==='dashenlun'?'大申论':'小申论';pushV(type+'_add');var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="margin-bottom:14px;color:#8b1a1a;">'+lb+' · 成长轨迹补充</h3>';h+='<div class="fg" style="display:flex;gap:14px;"><div style="flex:1;"><div class="flbl">具体类型 <span style="color:#666;">(限50字)</span></div><input class="finp" id="aST" maxlength="50"></div><div style="display:flex;align-items:center;margin-top:14px;"><label style="cursor:pointer;font-size:14px;"><input type="checkbox" id="aMT">设为母题</label></div></div>';h+='<div class="fg"><div class="flbl">题目</div><textarea class="fta" id="aQ" rows="3"></textarea></div>';
+    // 五步法
+    h+='<div style="border:1px solid #d4c5a9;border-radius:8px;padding:10px;margin-bottom:12px;background:#faf7f0;"><b style="color:#8b1a1a;font-size:14px;">五步法</b>';
+    h+='<div class="fg"><div class="flbl">①审题分析（条件/题型/重心/方向/要求）</div><textarea class="fta" id="aStep1" rows="2"></textarea></div>';
+    h+='<div class="fg"><div class="flbl">②采点（问题重心、三特一中、符号法）</div><textarea class="fta" id="aStep2" rows="2"></textarea></div>';
+    h+='<div class="fg"><div class="flbl">③整理（顺序整理法）</div><textarea class="fta" id="aStep3" rows="2"></textarea></div>';
+    h+='<div class="fg"><div class="flbl">④分类（表达形式+合并同类项）</div><textarea class="fta" id="aStep4" rows="2"></textarea></div>';
+    h+='<div class="fg"><div class="flbl">⑤提炼（总括句、效果）</div><textarea class="fta" id="aStep5" rows="2"></textarea></div></div>';
+    h+='<div class="fg"><div class="flbl">讲师解题思路</div><textarea class="fta" id="aJiang" rows="2"></textarea></div>';
+    h+='<div class="fg"><div class="flbl">砺行精解（参考答案）</div><textarea class="fta" id="aJ" rows="4"></textarea></div>';
+    h+='<div style="text-align:center;margin-top:14px;"><button class="mbtn" onclick="saveSL(\''+type+'\')">保存</button><button class="mbtn gray" style="margin-left:8px;" onclick="closeMod()">取消</button></div>';openMod(h);}
 }
 function cc(iid,cid,mx){var inp=document.getElementById(iid),cnt=document.getElementById(cid);if(inp&&cnt){cnt.textContent=inp.value.length+'/'+mx;}}
 function saveCiju(){var sc=document.getElementById('aScene').value.trim(),ac=document.getElementById('aAcc').value.trim(),ex=document.getElementById('aExp').value.trim();var ts=document.getElementById('aTps').value,ys=document.getElementById('aTys').value;if(!ac){toast('请输入词句积累');return;}var it={id:gid(),scene:sc||'',accumulation:ac,experience:ex,topics:ts?ts.split(','):['政治类'],types:ys?ys.split(','):[],ts:Date.now()};D.ciju.push(it);sv(D);pushH({t:'add_c',it:it});toast('保存成功');closeMod();}
-function saveSL(st){var sp=document.getElementById('aST').value.trim()||'无',mt=document.getElementById('aMT').checked;var q=document.getElementById('aQ').value.trim(),j=document.getElementById('aJ').value.trim(),a=document.getElementById('aA').value.trim();if(!q){toast('请输入题目');return;}var it={id:gid(),specificType:sp,isMuti:mt,question:q,jingjie:j,answer:a,secondDraft:'',annotations:[],tips:[],ts:Date.now()};if(st==='dashenlun')D.dashenlun.push(it);else D.xiaoshenlun.push(it);sv(D);pushH({t:'add_s',st:st,it:it});toast('保存成功');closeMod();}
+function saveSL(st){var sp=document.getElementById('aST').value.trim()||'无',mt=document.getElementById('aMT').checked;var q=document.getElementById('aQ').value.trim();if(!q){toast('请输入题目');return;}var it={id:gid(),specificType:sp,isMuti:mt,question:q,wufa:{s1:document.getElementById('aStep1').value.trim(),s2:document.getElementById('aStep2').value.trim(),s3:document.getElementById('aStep3').value.trim(),s4:document.getElementById('aStep4').value.trim(),s5:document.getElementById('aStep5').value.trim()},jiangshi:document.getElementById('aJiang').value.trim(),jingjie:document.getElementById('aJ').value.trim(),draft1:'',draft1p:'',draft2:'',draft2p:'',draft3:'',annotations:[],tips:[],ts:Date.now()};if(st==='dashenlun')D.dashenlun.push(it);else D.xiaoshenlun.push(it);sv(D);pushH({t:'add_s',st:st,it:it});toast('保存成功');closeMod();}
 
 // === REVIEW: CIJU ===
 function openRv(type){
@@ -287,7 +330,8 @@ function delCiju(id){var it=D.ciju.find(function(i){return i.id===id;});if(!it)r
 function renderSR(){
   var L=document.getElementById('slL'),R=document.getElementById('slR');if(!L||!R)return;
   var its=(curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun).slice();var tmap={};for(var i=0;i<its.length;i++){var t=its[i].specificType||'无';if(!tmap[t])tmap[t]=[];tmap[t].push(its[i]);}var keys=Object.keys(tmap).sort();
-  var lh='<input class="sbox" id="slSB1" placeholder="搜索题目..." oninput="slSearch()"><input class="sbox" id="slSB2" placeholder="搜索类型..." oninput="slSearch()" style="margin-top:2px;"><div class="cnav" style="margin-top:6px;">';
+  var lh='<button class="mbtn" onclick="exportWord(\''+curSL+'\')" style="font-size:12px;padding:5px 14px;width:100%;background:#1a5c9e;">📄 导出Word复盘笔记</button>';
+  lh+='<input class="sbox" id="slSB1" placeholder="搜索题目..." oninput="slSearch()"><input class="sbox" id="slSB2" placeholder="搜索类型..." oninput="slSearch()" style="margin-top:2px;"><div class="cnav" style="margin-top:6px;">';
   for(var i=0;i<keys.length;i++){var t=keys[i],muts=tmap[t].filter(function(i){return i.isMuti;}),norms=tmap[t].filter(function(i){return!i.isMuti;});lh+='<div style="font-weight:bold;font-size:13px;padding:6px 0 2px;color:#8b1a1a;">'+esc(t)+' ('+tmap[t].length+')</div>';for(var j=0;j<muts.length;j++)lh+='<div class="slnav-i'+(curItem===muts[j].id?' on':'')+'" onclick="viewSL(\''+muts[j].id+'\')">'+esc(trunc(muts[j].question,18))+'<span class="mtbadge">母</span></div>';for(var j=0;j<norms.length;j++)lh+='<div class="slnav-i'+(curItem===norms[j].id?' on':'')+'" onclick="viewSL(\''+norms[j].id+'\')">'+esc(trunc(norms[j].question,18))+'</div>';}
   if(!keys.length)lh+='<div class="empty">暂无题目</div>';lh+='</div>';L.innerHTML=lh;
   if(curItem){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===curItem;});if(it)renderSD(it);else curItem=null;}if(!curItem)R.innerHTML='<div class="empty">请从左侧选择题目</div>';renderTips();
@@ -295,21 +339,67 @@ function renderSR(){
 function slSearch(){var L=document.getElementById('slL');if(!L)return;var q1=(document.getElementById('slSB1')?document.getElementById('slSB1').value:'').toLowerCase(),q2=(document.getElementById('slSB2')?document.getElementById('slSB2').value:'').toLowerCase();var its=(curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun).slice();if(q1)its=its.filter(function(i){return i.question.toLowerCase().indexOf(q1)!==-1||i.jingjie.toLowerCase().indexOf(q1)!==-1||i.answer.toLowerCase().indexOf(q1)!==-1;});if(q2)its=its.filter(function(i){return(i.specificType||'无').toLowerCase().indexOf(q2)!==-1;});var tmap={};for(var i=0;i<its.length;i++){var t=its[i].specificType||'无';if(!tmap[t])tmap[t]=[];tmap[t].push(its[i]);}var keys=Object.keys(tmap).sort();var lh='<input class="sbox" id="slSB1" placeholder="搜索题目..." oninput="slSearch()" value="'+esc(document.getElementById('slSB1')?document.getElementById('slSB1').value:'')+'"><input class="sbox" id="slSB2" placeholder="搜索类型..." oninput="slSearch()" style="margin-top:2px;" value="'+esc(document.getElementById('slSB2')?document.getElementById('slSB2').value:'')+'"><div class="cnav" style="margin-top:6px;">';for(var i=0;i<keys.length;i++){var t=keys[i];lh+='<div style="font-weight:bold;font-size:13px;padding:6px 0 2px;color:#8b1a1a;">'+esc(t)+' ('+tmap[t].length+')</div>';var muts=tmap[t].filter(function(i){return i.isMuti;}),norms=tmap[t].filter(function(i){return!i.isMuti;});for(var j=0;j<muts.length;j++)lh+='<div class="slnav-i'+(curItem===muts[j].id?' on':'')+'" onclick="viewSL(\''+muts[j].id+'\')">'+esc(trunc(muts[j].question,18))+'<span class="mtbadge">母</span></div>';for(var j=0;j<norms.length;j++)lh+='<div class="slnav-i'+(curItem===norms[j].id?' on':'')+'" onclick="viewSL(\''+norms[j].id+'\')">'+esc(trunc(norms[j].question,18))+'</div>';}if(!keys.length)lh+='<div class="empty">无匹配</div>';lh+='</div>';L.innerHTML=lh;}
 function viewSL(id){curItem=id;renderSR();}
 function renderSD(it){
+  // 兼容旧数据
+  if(it.draft1===undefined&&it.answer!==undefined)it.draft1=it.answer;
+  if(it.draft2===undefined&&it.secondDraft!==undefined)it.draft2=it.secondDraft;
+  if(!it.wufa)it.wufa={s1:'',s2:'',s3:'',s4:'',s5:''};
   var R=document.getElementById('slR');if(!R)return;
-  var h='<div class="qmod"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:12px;color:#555;">类型:'+esc(it.specificType||'无')+' '+(it.isMuti?'<span class="mtbadge">母</span>':'')+'</span><span style="font-size:10px;color:#666;">'+new Date(it.ts).toLocaleString('zh-CN')+'</span></div>';
-  h+='<div class="qttl">'+esc(it.question)+'</div>';
-  h+='<div class="seclbl">本人作答 <span id="cntA" style="font-size:11px;color:#888;"></span></div><div class="grid-wrap"><div class="agrid" id="gridA"></div></div>'+buildMT('A',it.id)+'<textarea class="grid-textarea" id="gridTA_A" placeholder="在此正常输入作答" oninput="gridTAChange(\''+it.id+'\',\'A\')">'+esc(it.answer||'')+'</textarea>';
-  h+='<div style="margin-top:4px;"><input type="file" id="imgInput_A" accept="image/*" onchange="insertImageSL(\'A\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_A\').click()" style="font-size:10px;padding:2px 8px;">🖼 插入图片</button></div>';
-  h+=buildImgList('A',it);
-  h+='<div class="seclbl">精解</div><textarea class="grid-textarea" id="gridTA_J" placeholder="精解内容..." oninput="jjChange(\''+it.id+'\')">'+esc(it.jingjie||'')+'</textarea>';
-  h+='<div class="seclbl">素材积累填充</div><input class="sbox" id="matSearch" placeholder="搜索词句积累插入到二稿..." oninput="searchMatForDraft()" style="margin-bottom:4px;"><div id="matResults" style="max-height:120px;overflow-y:auto;font-size:11px;border:1px solid #eee;border-radius:6px;padding:4px;margin-bottom:8px;background:#fafaf7;"></div>';
-  h+='<div class="seclbl">二稿 <span id="cntD" style="font-size:11px;color:#888;"></span></div><div class="grid-wrap"><div class="agrid" id="gridD"></div></div>'+buildMT('D',it.id)+'<textarea class="grid-textarea" id="gridTA_D" placeholder="在此正常输入二稿" oninput="gridTAChange(\''+it.id+'\',\'D\')">'+esc(it.secondDraft||'')+'</textarea>';
-  h+='<div style="margin-top:4px;"><input type="file" id="imgInput_D" accept="image/*" onchange="insertImageSL(\'D\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_D\').click()" style="font-size:10px;padding:2px 8px;">🖼 插入图片</button></div>';
-  h+=buildImgList('D',it);
-  h+='<div style="text-align:center;margin-top:8px;"><button class="mbtn gray" style="font-size:12px;padding:5px 14px;" onclick="delSL(\''+it.id+'\')">删除</button> <button class="mbtn gray" style="font-size:12px;padding:5px 14px;background:#228B22;" onclick="printSL(\''+it.id+'\')">打印</button> <button class="mbtn" style="font-size:12px;padding:5px 14px;background:#6c3cb0;" onclick="aiReview(\''+it.id+'\')">AI批阅</button> <input type="file" id="aiRefFile_'+it.id+'" accept=".docx,.txt" onchange="aiReviewWithRef(\''+it.id+'\')" style="display:none;"><button class="mbtn" style="font-size:12px;padding:5px 14px;background:#6c3cb0;" onclick="document.getElementById(\'aiRefFile_'+it.id+'\').click()">上传样卷批阅</button></div>';
+  var h='<div class="qmod">';
+  h+='<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;color:#555;">类型:'+esc(it.specificType||'无')+' '+(it.isMuti?'<span class="mtbadge">母</span>':'')+'</span><span style="font-size:10px;color:#666;">'+new Date(it.ts).toLocaleString('zh-CN')+'</span></div>';
+  h+='<div class="qttl" style="font-size:13px;font-weight:bold;">'+esc(it.question)+'</div>';
+  // 题目图片
+  h+='<input type="file" id="imgInput_Q" accept="image/*" onchange="insertImageSL(\'Q\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_Q\').click()" style="font-size:10px;padding:2px 8px;margin:2px 0;">🖼 题目插图</button>';
+  h+=buildImgList('Q',it);
+  // 五步法（可折叠）
+  h+='<div class="seclbl" style="cursor:pointer;" onclick="togSC(\'wufa_'+it.id+'\')">📐 五步法 <span style="font-size:10px;color:#888;">(点击展开)</span></div>';
+  h+='<div id="wufa_'+it.id+'" style="display:none;background:#faf7f0;border:1px solid #d4c5a9;border-radius:6px;padding:8px;margin-bottom:6px;">';
+  var wf=it.wufa;
+  h+=wfRow('①审题',wf.s1)+wfRow('②采点',wf.s2)+wfRow('③整理',wf.s3)+wfRow('④分类',wf.s4)+wfRow('⑤提炼',wf.s5);
+  if(it.jiangshi)h+='<div style="font-size:12px;color:#555;margin-top:4px;"><b>讲师思路：</b>'+esc(it.jiangshi)+'</div>';
+  h+='</div>';
+  // 精解（可折叠）
+  h+='<div class="seclbl" style="cursor:pointer;" onclick="togSC(\'jj_'+it.id+'\')">📖 砺行精解 <span style="font-size:10px;color:#888;">(点击展开)</span></div>';
+  h+='<div id="jj_'+it.id+'" style="display:none;"><textarea class="grid-textarea" id="gridTA_J" placeholder="精解内容" oninput="jjChange(\''+it.id+'\')" style="font-size:13px;">'+esc(it.jingjie||'')+'</textarea></div>';
+  // 三稿
+  h+=draftBlock('1','一稿（限时写）',it,'draft1');
+  // 素材填充
+  h+='<div class="seclbl">📚 素材填充 <span style="font-size:10px;color:#888;">(搜词句积累插入二稿)</span></div>';
+  h+='<input class="sbox" id="matSearch" placeholder="搜索词句积累..." oninput="searchMatForDraft()" style="font-size:12px;"><div id="matResults" style="max-height:100px;overflow-y:auto;font-size:11px;border:1px solid #eee;border-radius:6px;padding:4px;margin-bottom:6px;background:#fafaf7;"></div>';
+  h+=draftBlock('2','二稿（讲解后修正）',it,'draft2');
+  h+=draftBlock('3','三稿（最终稿）',it,'draft3');
+  // Tips总结
+  h+='<div style="border:2px solid #c41e3a;border-radius:8px;padding:8px;margin-top:8px;background:#fffef5;"><div style="font-weight:bold;color:#c41e3a;margin-bottom:4px;">💡 Tips 总结（按来源区域分类）</div>';
+  h+='<div id="tipsIn2" style="font-size:12px;">';
+  if(it.tips&&it.tips.length){
+    var tipRegions={};
+    it.tips.forEach(function(tp,i){var r=tp.region||'其他';if(!tipRegions[r])tipRegions[r]=[];tipRegions[r].push({t:tp,i:i});});
+    Object.keys(tipRegions).forEach(function(r){
+      h+='<div style="margin:4px 0;"><b style="color:#8b1a1a;">['+esc(r)+']</b> ';
+      tipRegions[r].forEach(function(item){h+='<span style="display:inline-block;background:#ffe0e0;color:#c41e3a;padding:2px 8px;border-radius:12px;margin:2px;cursor:pointer;font-weight:bold;" onclick="delTip('+item.i+')" title="点击删除">'+esc(item.t.text)+' ×</span>';});
+      h+='</div>';
+    });
+  }else{h+='<span style="color:#999;">暂无tips</span>';}
+  h+='</div>';
+  h+='<select id="tipRegion" style="font-size:12px;padding:4px;border:1px solid #ccc;border-radius:5px;margin:4px 2px;"><option value="审题">审题</option><option value="采点">采点</option><option value="整理">整理</option><option value="分类">分类</option><option value="提炼">提炼</option><option value="一稿">一稿</option><option value="二稿">二稿</option><option value="三稿">三稿</option><option value="其他">其他</option></select>';
+  h+='<input class="sbox" id="tipInput" placeholder="输入tips内容" style="font-size:12px;margin:4px 0;width:55%;display:inline-block;"><button class="mbtn" onclick="addTipFromInput(\''+it.id+'\')" style="font-size:12px;padding:4px 10px;">添加</button></div>';
+  // 操作按钮
+  h+='<div style="text-align:center;margin-top:8px;"><button class="mbtn gray" style="font-size:12px;padding:5px 14px;" onclick="delSL(\''+it.id+'\')">删除</button> <button class="mbtn gray" style="font-size:12px;padding:5px 14px;background:#228B22;" onclick="printSL(\''+it.id+'\')">打印</button> <button class="mbtn" style="font-size:12px;padding:5px 14px;background:#6c3cb0;" onclick="aiReview(\''+it.id+'\')">AI批阅</button></div>';
   h+='<div id="aiResult" style="margin-top:10px;padding:10px;border:1px solid #6c3cb0;border-radius:8px;background:#faf8ff;display:none;font-size:13px;line-height:1.8;white-space:pre-wrap;"></div></div>';
-  R.innerHTML=h;bG('gridA',it.answer||'',it,'A');bG('gridD',it.secondDraft||'',it,'D');
-  updateWordCount('A',it.answer||'');updateWordCount('D',it.secondDraft||'');
+  R.innerHTML=h;
+  bG('grid1',it.draft1||'',it,'1');
+  bG('grid2',it.draft2||'',it,'2');
+  bG('grid3',it.draft3||'',it,'3');
+  updateWordCount('1',it.draft1||'');updateWordCount('2',it.draft2||'');updateWordCount('3',it.draft3||'');
+}
+function wfRow(label,val){return '<div style="font-size:12px;color:#333;margin:3px 0;"><b style="color:#8b1a1a;">'+label+'：</b>'+(val?esc(val):'<span style="color:#ccc;">未填写</span>')+'</div>';}
+function draftBlock(tag,title,it,field){
+  var h='<div class="seclbl">'+title+' <span id="cnt'+tag+'" style="font-size:11px;color:#888;"></span></div>';
+  h+='<div style="overflow-x:auto;"><div class="agrid" id="grid'+tag+'"></div></div>';
+  h+=buildMT(tag,it.id);
+  h+='<textarea class="grid-textarea" id="gridTA_'+tag+'" placeholder="在此输入'+title+'" oninput="gridTAChange(\''+it.id+'\',\''+tag+'\')">'+esc(it[field]||'')+'</textarea>';
+  h+='<input type="file" id="imgInput_'+tag+'" accept="image/*" onchange="insertImageSL(\''+tag+'\',\''+it.id+'\')" style="display:none;"><button class="mbtn gray" onclick="document.getElementById(\'imgInput_'+tag+'\').click()" style="font-size:10px;padding:2px 8px;margin-top:4px;">🖼 插入图片</button>';
+  h+=buildImgList(tag,it);
+  return h;
 }
 function buildImgList(tag,it){
   var h='<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;">';
@@ -439,7 +529,8 @@ function rebuildGrid(gid,tag,iid){
   bG(gid,it[txtF]||'',it,tag);
 }
 function gridIdxToTaPos(idx,txt){var raw=txt.split(/\r?\n/);var rawSt=[],p=0;for(var i=0;i<raw.length;i++){rawSt[i]=p;p+=raw[i].length+1;}var r=Math.floor(idx/25),c=idx%25;var tr=0,acc=0;while(tr<raw.length){var rowsNeeded=raw[tr].length===0?1:Math.ceil(raw[tr].length/25);if(acc+rowsNeeded>r)break;acc+=rowsNeeded;tr++;}if(tr>=raw.length)return p;var co=(r-acc)*25+c;if(tr<rawSt.length)return Math.min(rawSt[tr]+co,rawSt[tr]+raw[tr].length-1);return rawSt[rawSt.length-1]+co;}
-function gridTAChange(iid,tag){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var txtF=tag==='A'?'answer':'secondDraft',oi=JSON.parse(JSON.stringify(it));it[txtF]=ta.value;sv(D);clearSelection();bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});updateWordCount(tag,ta.value);}
+function gridTAChange(iid,tag){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var txtF='draft'+tag,oi=JSON.parse(JSON.stringify(it));it[txtF]=ta.value;sv(D);bG('grid'+tag,it[txtF]||'',it,tag);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});updateWC(tag,ta.value);}
+function probChange(iid,tag){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var ta=document.getElementById('p_'+tag);if(!ta)return;var oi=JSON.parse(JSON.stringify(it));it['draft'+tag+'p']=ta.value;sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});}
 function updateWordCount(tag,txt){
   var el=document.getElementById('cnt'+tag);if(!el)return;
   if(!txt){el.textContent='(0字)';return;}
@@ -461,10 +552,10 @@ function updateWordCount(tag,txt){
 }
 function jjChange(iid){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var ta=document.getElementById('gridTA_J');if(!ta)return;var oi=JSON.parse(JSON.stringify(it));it.jingjie=ta.value;sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});}
 function setMarkColor(c,tag,iid){markColor=c;var btns=document.querySelectorAll('.mark-toolbar button.red-mark,.mark-toolbar button.yel-mark,.mark-toolbar button.blu-mark');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');var active=document.querySelector('.mark-toolbar button.'+(c==='red'?'red-mark':c==='yel'?'yel-mark':'blu-mark'));if(active)active.classList.add('on');if(tag&&iid)markTextInTA(tag,iid);}
-function markTextInTA(tag,iid){var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var ss=ta.selectionStart,se=ta.selectionEnd;if(ss===se){toast('请先选中文字');return;}var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations)it.annotations=[];var oi=JSON.parse(JSON.stringify(it));it.annotations=it.annotations.filter(function(a){return a.end<ss||a.start>se;});it.annotations.push({start:ss,end:se-1,text:'',color:markColor});sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});var txtF=tag==='A'?'answer':tag==='D'?'secondDraft':'jingjie';if(tag!=='J')bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);toast('已标记');}
-function clearAllMarks(tag,iid){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations||!it.annotations.length){toast('无标记');return;}var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var ss=ta.selectionStart,se=ta.selectionEnd,oi=JSON.parse(JSON.stringify(it));if(ss!==se){it.annotations=it.annotations.filter(function(a){return a.end<ss||a.start>se;});toast('已清除选中区域');}else{if(confirm('清除全部标记？')){it.annotations=[];toast('已清除全部');}else return;}sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});var txtF=tag==='A'?'answer':tag==='D'?'secondDraft':'jingjie';if(tag!=='J')bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);}
-function alignText(tag,iid,align){var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var txtF=tag==='A'?'answer':tag==='D'?'secondDraft':'jingjie';var ss=ta.selectionStart,se=ta.selectionEnd;if(ss===se){ss=0;se=ta.value.length;}var before=ta.value.substring(0,ss),selected=ta.value.substring(ss,se),after=ta.value.substring(se),lines=selected.split('\n');for(var i=0;i<lines.length;i++){var line=lines[i],len=line.length;if(align==='center'){var pad=Math.floor((25-len)/2);if(pad>0)line=Array(pad+1).join(' ')+line;}else if(align==='right'){var pad=25-len;if(pad>0)line=Array(pad+1).join(' ')+line;}else{line=line.replace(/^ +/,'');}lines[i]=line;}var oi=JSON.parse(JSON.stringify(it));ta.value=before+lines.join('\n')+after;it[txtF]=ta.value;sv(D);if(tag!=='J')bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});toast(align==='center'?'已居中':align==='right'?'已右对齐':'已左对齐');}
-function cellRed3(el){var iid=el.dataset.iid,tag=el.dataset.tag;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations)it.annotations=[];var txtF=tag==='A'?'answer':'secondDraft',oi=JSON.parse(JSON.stringify(it));var startIdx,endIdx;if(selStart!==null&&selEnd!==null&&selGrid===el.dataset.gid){startIdx=gridIdxToTaPos(Math.min(selStart,selEnd),it[txtF]||'');endIdx=gridIdxToTaPos(Math.max(selStart,selEnd),it[txtF]||'');clearSelection();}else{var gidx=parseInt(el.dataset.idx);startIdx=gridIdxToTaPos(gidx,it[txtF]||'');endIdx=startIdx;}var hasMarked=false;for(var i=startIdx;i<=endIdx;i++){if(it.annotations.find(function(a){return i>=a.start&&i<=a.end;})){hasMarked=true;break;}}if(hasMarked){it.annotations=it.annotations.filter(function(a){return a.start<startIdx||a.start>endIdx;});}else{it.annotations.push({start:startIdx,end:endIdx,text:'',color:markColor});}sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});bG(tag==='A'?'gridA':'gridD',it[txtF]||'',it,tag);}
+function markTextInTA(tag,iid){var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var ss=ta.selectionStart,se=ta.selectionEnd;if(ss===se){toast('请先选中文字');return;}var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations)it.annotations=[];var oi=JSON.parse(JSON.stringify(it));it.annotations=it.annotations.filter(function(a){return a.end<ss||a.start>se;});it.annotations.push({start:ss,end:se-1,text:'',color:markColor});sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});var txtF='draft'+tag;bG('grid'+tag,it[txtF]||'',it,tag);toast('已标记');}
+function clearAllMarks(tag,iid){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations||!it.annotations.length){toast('无标记');return;}var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var ss=ta.selectionStart,se=ta.selectionEnd,oi=JSON.parse(JSON.stringify(it));if(ss!==se){it.annotations=it.annotations.filter(function(a){return a.end<ss||a.start>se;});toast('已清除选中区域');}else{if(confirm('清除全部标记？')){it.annotations=[];toast('已清除全部');}else return;}sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});var txtF='draft'+tag;bG('grid'+tag,it[txtF]||'',it,tag);}
+function alignText(tag,iid,align){var ta=document.getElementById('gridTA_'+tag);if(!ta)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;var txtF='draft'+tag;var ss=ta.selectionStart,se=ta.selectionEnd;if(ss===se){ss=0;se=ta.value.length;}var before=ta.value.substring(0,ss),selected=ta.value.substring(ss,se),after=ta.value.substring(se),lines=selected.split('\n');for(var i=0;i<lines.length;i++){var line=lines[i],len=line.length;if(align==='center'){var pad=Math.floor((25-len)/2);if(pad>0)line=Array(pad+1).join(' ')+line;}else if(align==='right'){var pad=25-len;if(pad>0)line=Array(pad+1).join(' ')+line;}else{line=line.replace(/^ +/,'');}lines[i]=line;}var oi=JSON.parse(JSON.stringify(it));ta.value=before+lines.join('\n')+after;it[txtF]=ta.value;sv(D);bG('grid'+tag,it[txtF]||'',it,tag);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});toast(align==='center'?'已居中':align==='right'?'已右对齐':'已左对齐');}
+function cellRed3(el){var iid=el.dataset.iid,tag=el.dataset.tag;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.annotations)it.annotations=[];var txtF='draft'+tag,oi=JSON.parse(JSON.stringify(it));var startIdx,endIdx;if(selStart!==null&&selEnd!==null&&selGrid===el.dataset.gid){startIdx=gridIdxToTaPos(Math.min(selStart,selEnd),it[txtF]||'');endIdx=gridIdxToTaPos(Math.max(selStart,selEnd),it[txtF]||'');clearSelection();}else{var gidx=parseInt(el.dataset.idx);startIdx=gridIdxToTaPos(gidx,it[txtF]||'');endIdx=startIdx;}var hasMarked=false;for(var i=startIdx;i<=endIdx;i++){if(it.annotations.find(function(a){return i>=a.start&&i<=a.end;})){hasMarked=true;break;}}if(hasMarked){it.annotations=it.annotations.filter(function(a){return a.start<startIdx||a.start>endIdx;});}else{it.annotations.push({start:startIdx,end:endIdx,text:'',color:markColor});}sv(D);pushH({t:'ed_s',st:curSL,oid:oi,nd:JSON.parse(JSON.stringify(it))});bG('grid'+tag,it[txtF]||'',it,tag);}
 function cellMouseDown(ev,el){if(ev.button!==0)return;isSelecting=true;selGrid=el.dataset.gid;selTag=el.dataset.tag;selStart=parseInt(el.dataset.idx);selEnd=selStart;clearSelection();el.classList.add('sel');ev.preventDefault();}
 function cellMouseEnter(ev,el){if(!isSelecting)return;if(el.dataset.gid!==selGrid)return;selEnd=parseInt(el.dataset.idx);updateSelection();}
 document.addEventListener('mouseup',function(){if(isSelecting){isSelecting=false;}if(imgResizing){imgResizing=null;}});
@@ -494,15 +585,55 @@ document.addEventListener('mouseup',function(){
 function updateSelection(){var g=document.getElementById(selGrid);if(!g)return;var cells=g.querySelectorAll('.gcell');var lo=Math.min(selStart,selEnd),hi=Math.max(selStart,selEnd);for(var i=0;i<cells.length;i++){var idx=parseInt(cells[i].dataset.idx);if(idx>=lo&&idx<=hi)cells[i].classList.add('sel');else cells[i].classList.remove('sel');}}
 function clearSelection(){selStart=null;selEnd=null;selGrid=null;selTag=null;var sels=document.querySelectorAll('.gcell.sel');for(var i=0;i<sels.length;i++)sels[i].classList.remove('sel');}
 function searchMatForDraft(){var q=(document.getElementById('matSearch')?document.getElementById('matSearch').value:'').toLowerCase();var mr=document.getElementById('matResults');if(!mr)return;if(!q){mr.innerHTML='<div style="color:#999;padding:8px;text-align:center;">输入关键词搜索词句积累</div>';return;}var results=D.ciju.filter(function(i){return i.accumulation.toLowerCase().indexOf(q)!==-1||i.scene.toLowerCase().indexOf(q)!==-1||i.experience.toLowerCase().indexOf(q)!==-1||i.topics.some(function(t){return t.toLowerCase().indexOf(q)!==-1;});}).slice(0,15);if(!results.length){mr.innerHTML='<div style="color:#999;padding:8px;text-align:center;">无匹配</div>';return;}var h='';for(var i=0;i<results.length;i++){var r=results[i];h+='<div style="padding:4px 8px;border-bottom:1px dotted #eee;cursor:pointer;display:flex;justify-content:space-between;" onclick="insertMatToDraft(\''+r.id+'\')"><span><span style="background:#f0d5d5;color:#8b1a1a;font-size:9px;padding:0 4px;border-radius:3px;margin-right:4px;">'+(r.scene||r.topics[0]||'无')+'</span>'+esc(r.accumulation.substring(0,45))+'</span><span style="color:#228B22;font-size:10px;">+插入</span></div>';}mr.innerHTML=h;}
-function insertMatToDraft(id){var it=D.ciju.find(function(i){return i.id===id;});if(!it)return;var ta=document.getElementById('gridTA_D');if(!ta)return;var insertText=it.accumulation;var ss=ta.selectionStart||ta.value.length;ta.value=ta.value.substring(0,ss)+insertText+ta.value.substring(ss);ta.focus();ta.selectionStart=ta.selectionEnd=ss+insertText.length;gridTAChange(curItem,'D');toast('已插入');}
+function insertMatToDraft(id){var it=D.ciju.find(function(i){return i.id===id;});if(!it)return;var ta=document.getElementById('gridTA_2');if(!ta)return;var insertText=it.accumulation;var ss=ta.selectionStart||ta.value.length;ta.value=ta.value.substring(0,ss)+insertText+ta.value.substring(ss);ta.focus();ta.selectionStart=ta.selectionEnd=ss+insertText.length;gridTAChange(curItem,'2');toast('已插入');}
 function delSL(id){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===id;});if(!it)return;if(!confirm('确定删除？'))return;if(curSL==='dashenlun')D.dashenlun=D.dashenlun.filter(function(i){return i.id!==id;});else D.xiaoshenlun=D.xiaoshenlun.filter(function(i){return i.id!==id;});sv(D);pushH({t:'del_s',st:curSL,it:it});curItem=null;renderSR();toast('已删除');}
-function printSL(id){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===id;});if(!it)return;var w=window.open('','_blank');var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>打印</title><style>body{font-family:serif;padding:20px;}h3{text-align:center;}.grid{display:grid;grid-template-columns:repeat(25,24px);border:2px solid #000;width:fit-content;margin:10px auto;}.gc{width:24px;height:26px;border:0.5px solid #999;text-align:center;line-height:26px;font-size:11px;}.lbl{font-weight:bold;margin:8px 0 4px;}</style></head><body>';h+='<h3>'+esc(curSL==='dashenlun'?'大申论':'小申论')+' | '+esc(it.specificType||'无')+(it.isMuti?' [母]':'')+'</h3>';h+='<div style="font-size:12px;">'+esc(it.question)+'</div>';h+='<div class="lbl">作答:</div>'+pG(it.answer||'',it);h+='<div class="lbl">二稿:</div>'+pG(it.secondDraft||'',it);h+='<div class="lbl">精解:</div><div style="white-space:pre-wrap;">'+esc(it.jingjie||'')+'</div>';h+='<script>window.onload=function(){window.print();}</'+'script></body></html>';w.document.write(h);w.document.close();}
+function exportWord(st){
+  var its=(st==='dashenlun'?D.dashenlun:D.xiaoshenlun);
+  if(!its.length){toast('暂无题目可导出');return;}
+  var lb=st==='dashenlun'?'大申论':'小申论';
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><title>'+lb+'复盘笔记</title><style>body{font-family:仿宋,serif;font-size:14px;line-height:1.8;}h1{text-align:center;}h2{color:#333;border-bottom:1px solid #999;}h3{color:#555;}.q{font-weight:bold;}.tip{color:#c41e3a;}.box{border:1px solid #ccc;padding:8px;margin:6px 0;background:#fafafa;}</style></head><body>';
+  h+='<h1>'+lb+' 复盘笔记</h1>';
+  h+='<p style="color:#888;">导出时间：'+new Date().toLocaleString('zh-CN')+' | 共'+its.length+'题</p><hr>';
+  its.forEach(function(it,idx){
+    h+='<h2>第'+(idx+1)+'题：'+esc(it.question.substring(0,50))+'</h2>';
+    h+='<p><b>类型：</b>'+esc(it.specificType||'无')+(it.isMuti?'（母题）':'')+'</p>';
+    h+='<p class="q">【题目】</p><p>'+esc(it.question)+'</p>';
+    // 五步法
+    var wf=it.wufa||{};
+    h+='<p class="q">【五步法】</p><div class="box">';
+    if(wf.s1)h+='<p><b>①审题：</b>'+esc(wf.s1)+'</p>';
+    if(wf.s2)h+='<p><b>②采点：</b>'+esc(wf.s2)+'</p>';
+    if(wf.s3)h+='<p><b>③整理：</b>'+esc(wf.s3)+'</p>';
+    if(wf.s4)h+='<p><b>④分类：</b>'+esc(wf.s4)+'</p>';
+    if(wf.s5)h+='<p><b>⑤提炼：</b>'+esc(wf.s5)+'</p>';
+    h+='</div>';
+    if(it.jiangshi)h+='<p class="q">【讲师思路】</p><p>'+esc(it.jiangshi)+'</p>';
+    if(it.jingjie)h+='<p class="q">【砺行精解】</p><div class="box">'+esc(it.jingjie).replace(/\n/g,'<br>')+'</div>';
+    // 三稿
+    if(it.draft1||it.answer)h+='<p class="q">【一稿】</p><div class="box">'+esc(it.draft1||it.answer).replace(/\n/g,'<br>')+'</div>';
+    if(it.draft2||it.secondDraft)h+='<p class="q">【二稿】</p><div class="box">'+esc(it.draft2||it.secondDraft).replace(/\n/g,'<br>')+'</div>';
+    if(it.draft3)h+='<p class="q">【三稿】</p><div class="box">'+esc(it.draft3).replace(/\n/g,'<br>')+'</div>';
+    // Tips
+    if(it.tips&&it.tips.length){
+      h+='<p class="q">【Tips总结】</p>';
+      var regions={};
+      it.tips.forEach(function(tp){var r=tp.region||'其他';if(!regions[r])regions[r]=[];regions[r].push(tp.text);});
+      Object.keys(regions).forEach(function(r){h+='<p class="tip">['+esc(r)+'] '+esc(regions[r].join('、'))+'</p>';});
+    }
+    h+='<hr>';
+  });
+  h+='</body></html>';
+  var blob=new Blob(['﻿'+h],{type:'application/msword'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=lb+'_复盘笔记_'+ts().replace(/-/g,'')+'.doc';document.body.appendChild(a);a.click();document.body.removeChild(a);toast('已导出Word文档');
+}
+function printSL(id){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===id;});if(!it)return;var w=window.open('','_blank');var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>打印</title><style>body{font-family:serif;padding:20px;}h3{text-align:center;}.grid{display:grid;grid-template-columns:repeat(25,24px);border:2px solid #000;width:fit-content;margin:10px auto;}.gc{width:24px;height:26px;border:0.5px solid #999;text-align:center;line-height:26px;font-size:11px;}.lbl{font-weight:bold;margin:8px 0 4px;}</style></head><body>';h+='<h3>'+esc(curSL==='dashenlun'?'大申论':'小申论')+' | '+esc(it.specificType||'无')+(it.isMuti?' [母]':'')+'</h3>';h+='<div style="font-size:12px;">'+esc(it.question)+'</div>';h+='<div class="lbl">一稿:</div>'+pG(it.draft1||it.answer||'',it);h+='<div class="lbl">二稿:</div>'+pG(it.draft2||it.secondDraft||'',it);h+='<div class="lbl">三稿:</div>'+pG(it.draft3||'',it);h+='<div class="lbl">精解:</div><div style="white-space:pre-wrap;">'+esc(it.jingjie||'')+'</div>';h+='<script>window.onload=function(){window.print();}</'+'script></body></html>';w.document.write(h);w.document.close();}
 function pG(txt,it){var raw=txt.split(/\r?\n/);var dLines=[],d2r=[],dCol=[];for(var i=0;i<raw.length;i++){var rl=raw[i];if(rl.length===0){dLines.push('');d2r.push(i);dCol.push(0);}else{for(var j=0;j<rl.length;j+=25){dLines.push(rl.substring(j,j+25));d2r.push(i);dCol.push(j);}}}var rawSt=[],p=0;for(var i=0;i<raw.length;i++){rawSt[i]=p;p+=raw[i].length+1;}var h='<div class="grid">';for(var r=0;r<Math.max(3,dLines.length);r++){var line=dLines[r]||'',chs=line.split('');var ri=(r<d2r.length)?d2r[r]:0;var co=(r<dCol.length)?dCol[r]:0;var rs=(ri<rawSt.length)?rawSt[ri]:0;for(var c=0;c<25;c++){var ch=chs[c]||'',ann=null;if(ch&&it.annotations){var tp=rs+co+c;ann=it.annotations.find(function(a){return tp>=a.start&&tp<=a.end;});}h+='<div class="gc'+(ann?' red':'')+'">'+esc(ch)+'</div>';}}return h+'</div>';}
 
 // === TIPS ===
 function renderTips(){if(!curItem)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===curItem;});if(!it)return;if(!it.tips)it.tips=[];var ti=document.getElementById('tipsIn');if(!ti)return;var h='';for(var i=0;i<it.tips.length;i++)h+='<div class="tipit" onclick="delTip('+i+')">'+esc((it.tips[i].text||'').substring(0,15))+'</div>';ti.innerHTML=h||'<div style="font-size:9px;color:#666;">暂无</div>';}
 function addTip(){if(!curItem)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===curItem;});if(!it)return;if(!it.tips)it.tips=[];var txt=prompt('输入Tips（最多15字）:');if(txt&&txt.trim()){it.tips.push({text:txt.trim().substring(0,15)});sv(D);renderTips();toast('已添加');}}
-function delTip(idx){if(!curItem)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===curItem;});if(!it)return;if(!it.tips)return;it.tips.splice(idx,1);sv(D);renderTips();}
+function addTipFromInput(iid){var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;if(!it.tips)it.tips=[];var inp=document.getElementById('tipInput');if(!inp)return;var txt=inp.value.trim();if(!txt){toast('请输入tips');return;}var reg=document.getElementById('tipRegion').value;it.tips.push({text:txt.substring(0,15),region:reg});sv(D);renderSD(it);renderTips();toast('已添加');}
+function delTip(idx){if(!curItem)return;var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===curItem;});if(!it)return;if(!it.tips)return;it.tips.splice(idx,1);sv(D);renderSD(it);renderTips();}
 
 // === STATS ===
 function updateStats(){var sp=document.getElementById('statsPanel');if(!sp)return;var cj=D.ciju.length,ds=D.dashenlun.length,xs=D.xiaoshenlun.length;var totalMarks=0;for(var i=0;i<D.dashenlun.length;i++)totalMarks+=(D.dashenlun[i].annotations||[]).length;for(var i=0;i<D.xiaoshenlun.length;i++)totalMarks+=(D.xiaoshenlun[i].annotations||[]).length;sp.innerHTML='词句:'+cj+' | 大申论:'+ds+'题(母'+D.dashenlun.filter(function(i){return i.isMuti;}).length+') | 小申论:'+xs+'题(母'+D.xiaoshenlun.filter(function(i){return i.isMuti;}).length+') | 标记:'+totalMarks+'处';}
@@ -645,22 +776,23 @@ function autoReadFromFile(){
 
 // === MANUAL ===
 function showManual(){
-  var h='<button class="modcls" onclick="closeMod()">x</button><h2 style="text-align:center;color:#8b1a1a;margin-bottom:14px;">使用说明书</h2>';
-  h+='<div style="font-size:15px;line-height:2;max-width:650px;margin:0 auto;">';
-  h+='<p><b>一、三大模块</b><br>词句积累、大申论、小申论，每个模块有补充和查阅复盘按钮。</p>';
-  h+='<p><b>二、词句积累</b><br>补充：填写话题场景(30字)、词句内容(200字)、心得体会(100字)，选择主题大类(七个)和类型分类(十种)。<br>查阅复盘：左侧搜索+目录，右侧按大类→小类展示。小类点击展开，①②③编号，心得红色显示。支持搜索高亮、编辑、删除。</p>';
-  h+='<p><b>三、大/小申论</b><br>补充：填写类型、母题、题目、精解、作答。<br>复盘：25格标准答题纸，下方文本框输入，格子自动同步。选中文字点颜色直接标色，右键格子批量标色。对齐按钮调节排版。素材搜索框可检索词句积累插入二稿。🖼插入图片，绿色手柄拖拽缩放。🖨打印按钮导出PDF。字数实时显示(行数×25减末尾空格)。</p>';
-  h+='<p><b>四、素材积累</b><br>三个卡片各100+条，每日自动更新，无限刷新。涵盖新质生产力、数字经济、碳中和等热点。</p>';
-  h+='<p><b>五、导入文件</b><br>📤导入文件按钮，支持.txt/.json/.docx。选择目标模块后自动识别填充。</p>';
-  h+='<p><b>六、自动备份</b><br>首次设置后每次修改自动写入文件，打开自动加载。换设备拷走备份文件用📥恢复。</p>';
-  h+='<p><b>七、快捷</b><br>页面←→：返回/前进 | 操作←→：撤销/恢复 | ESC：关闭 | 🖼背景：自定义背景图</p>';
-  h+='<p style="text-align:center;color:#c41e3a;font-weight:bold;">⚠ 数据存浏览器缓存，请务必设置自动备份！</p></div>';
+  var h='<button class="modcls" onclick="closeMod()">x</button><h2 style="text-align:center;color:#8b1a1a;margin-bottom:14px;">📖 申论学习系统 · 使用说明书</h2>';
+  h+='<div style="font-size:15px;line-height:2;max-width:700px;margin:0 auto;">';
+  h+='<p><b>一、三大模块</b><br>词句积累、大申论、小申论。词句积累有"补充/查阅复盘"，大申论小申论有"题目补充/复盘"。</p>';
+  h+='<p><b>二、词句积累</b><br>补充：话题场景(30字)、词句内容(200字)、心得体会(100字)，选主题大类(7个)、类型分类(10种)。<br>查阅复盘：左侧搜索+目录，右侧按大类→小类展示，小类点击展开，①②③编号，心得红色显示，支持搜索高亮、编辑、删除。</p>';
+  h+='<p><b>三、大/小申论（成长轨迹）</b><br>题目补充：类型、母题、题目、五步法(审题/采点/整理/分类/提炼)、讲师思路、砺行精解。<br>复盘：一稿(限时写)→二稿(讲解后修正)→三稿(最终稿)，每稿25格答题纸+标记工具+插入图片。素材填充搜词句积累插入二稿。Tips按来源区域分类记录。AI批阅评分。打印/导出Word。</p>';
+  h+='<p><b>四、素材积累</b><br>三个卡片各100+条，每日自动更新，无限刷新。</p>';
+  h+='<p><b>五、导入文件</b><br>📤导入文件，支持.txt/.json/.docx，选择目标模块自动填充。</p>';
+  h+='<p><b>六、AI批阅</b><br>主页底部⚙AI批阅设置：可选浏览器内置AI(无需Key)、免费网页版(DeepSeek/豆包/千问/Kimi)、或配置API(注册送免费额度)。</p>';
+  h+='<p style="background:#fef0f0;padding:10px;border-radius:6px;"><b>七、数据互通（重要）</b><br><b>方案A·网盘迁移：</b>点"导出备份"生成JSON文件，传到网盘/微信，另一设备点"导入备份"即可迁移。<br><b>方案C·部署网站：</b>把 index.html 上传到 GitHub Pages / Gitee Pages / 任何静态托管，手机电脑浏览器访问同一网址即可使用。<br><b>转App：</b>部署后用浏览器"添加到主屏幕"即变成App，数据迁移仍用导出/导入。</p>';
+  h+='<p><b>八、快捷</b><br>页面←→：返回/前进 | 操作←→：撤销/恢复 | ESC：关闭 | 🖼背景：自定义背景图</p>';
+  h+='<p style="text-align:center;color:#c41e3a;font-weight:bold;">⚠ 数据存浏览器缓存，请务必定期导出备份！</p></div>';
   openMod(h);
 }
 
 // === INIT ===
 document.addEventListener('DOMContentLoaded',function(){
-  D=ld();abg();ra();updateStats();updateApiDot();
+  D=ld();abg();ra();updateStats();updateApiDot();updateCloudStatus();
   // Auto-restore file handle from IndexedDB and try to read backup
   restoreFH();
   var isEmpty=!D.ciju.length&&!D.dashenlun.length&&!D.xiaoshenlun.length;
@@ -728,13 +860,50 @@ function copyAndOpenFreeAI(prompt){
   h+='<p style="font-size:10px;color:#888;margin-top:8px;">💡 也可在主页底部配置API实现全自动批阅</p>';
   openMod(h);
 }
+// === CLOUD SYNC (LeanCloud) ===
+var CLK='sl_cloud';
+function loadCloud(){try{return JSON.parse(localStorage.getItem(CLK))||{appid:'',appkey:'',code:''};}catch(e){return{appid:'',appkey:'',code:''};}}
+function showCloudPanel(){
+  var s=loadCloud();
+  var h='<button class="modcls" onclick="closeMod()">x</button><h3 style="color:#1a5c9e;">☁️ 云同步设置（LeanCloud）</h3>';
+  h+='<p style="font-size:12px;color:#888;margin:4px 0;">去 <a href="https://console.leancloud.cn" target="_blank">console.leancloud.cn</a> 注册免费账号，创建应用后获取AppId和AppKey</p>';
+  h+='<div class="fg"><div class="flbl">AppId</div><input class="finp" id="cloudAppId" value="'+esc(s.appid)+'" placeholder="LeanCloud AppId"></div>';
+  h+='<div class="fg"><div class="flbl">AppKey</div><input class="finp" id="cloudAppKey" value="'+esc(s.appkey)+'" placeholder="LeanCloud AppKey"></div>';
+  h+='<div class="fg"><div class="flbl">同步码（两端填同一个码）</div><input class="finp" id="cloudCode" value="'+esc(s.code)+'" placeholder="自定义，如 shenlun123"></div>';
+  h+='<button class="mbtn" onclick="saveCloud()">保存</button>';
+  h+='<button class="mbtn" onclick="cloudUpload()" style="background:#1a5c9e;">⬆ 上传到云</button>';
+  h+='<button class="mbtn" onclick="cloudDownload()" style="background:#1a5c9e;">⬇ 从云下载</button>';
+  h+='<p style="font-size:11px;color:#888;margin-top:8px;">用法：一端"上传到云"，另一端"从云下载"，同步码一致即可互通</p>';
+  openMod(h);
+}
+function saveCloud(){var s={appid:document.getElementById('cloudAppId').value.trim(),appkey:document.getElementById('cloudAppKey').value.trim(),code:document.getElementById('cloudCode').value.trim()};localStorage.setItem(CLK,JSON.stringify(s));toast('云同步已保存');updateCloudStatus();}
+function cloudUpload(){
+  var s=loadCloud();if(!s.appid||!s.appkey||!s.code){toast('请先填写云同步配置');return;}
+  var base='https://'+s.appid+'.api.lncldglobal.com/1.1/classes/SyncData';
+  var data={syncCode:s.code,content:{ciju:D.ciju,dashenlun:D.dashenlun,xiaoshenlun:D.xiaoshenlun},updatedAt:new Date().toISOString()};
+  fetch(base,{method:'POST',headers:{'X-LC-Id':s.appid,'X-LC-Key':s.appkey,'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(d){
+    if(d.objectId){toast('✅ 已上传到云');}else{toast('上传失败：'+(d.error||'未知错误'));}
+  }).catch(function(e){toast('上传失败：'+e.message);});
+}
+function cloudDownload(){
+  var s=loadCloud();if(!s.appid||!s.appkey||!s.code){toast('请先填写云同步配置');return;}
+  var base='https://'+s.appid+'.api.lncldglobal.com/1.1/classes/SyncData?where='+encodeURIComponent(JSON.stringify({syncCode:s.code}))+'&order=-createdAt&limit=1';
+  fetch(base,{method:'GET',headers:{'X-LC-Id':s.appid,'X-LC-Key':s.appkey}}).then(function(r){return r.json();}).then(function(d){
+    if(d.results&&d.results.length){
+      var c=d.results[0].content;
+      if(!confirm('云端有数据（更新时间'+new Date(d.results[0].updatedAt).toLocaleString('zh-CN')+'），下载将覆盖本地，确定？'))return;
+      D.ciju=c.ciju||[];D.dashenlun=c.dashenlun||[];D.xiaoshenlun=c.xiaoshenlun||[];sv(D);toast('✅ 已从云下载');
+    }else{toast('云端暂无数据，请先在另一端上传');}
+  }).catch(function(e){toast('下载失败：'+e.message);});
+}
+function updateCloudStatus(){var s=loadCloud();var el=document.getElementById('cloudStatus');if(el)el.textContent=s.code?'🟢':'⚪';}
 function updateApiDot(){var s=loadApiCfg();if(s.url==='chrome://built-in-ai'){document.getElementById('apiStatus').textContent='🟢 浏览器AI';return;}document.getElementById('apiStatus').textContent=s.key?'🟢 API已配':'⚪ 未配置';}
 // === AI REVIEW ===
 function aiReview(iid,refTxt,refName){
   var s=loadApiCfg();
   var arr=curSL==='dashenlun'?D.dashenlun:D.xiaoshenlun,it=arr.find(function(i){return i.id===iid;});if(!it)return;
   var type=curSL==='dashenlun'?'大申论':'小申论';
-  var answer=it.answer||'(未作答)';
+  var answer=(it.draft1||it.answer)||'(未作答)';
   var ref='';
   if(refTxt){ref='\n\n【参考样卷（来自: '+refName+'）】\n'+refTxt;}
   ref+='\n\n【系统精解】\n'+(it.jingjie||'(无)');
